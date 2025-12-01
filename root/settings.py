@@ -37,39 +37,12 @@ INSTALLED_APPS = [
     "django.contrib.humanize",
     # Third Party Apps
     "django_extensions",
-    # "django_browser_reload",  # Temporarily commented out - install with: pip install django-browser-reload
-    "accounts",
-    "blog_post",
-    "comments",
-    "tags",
-    "interactions",
-    "notification",
-    "earnings",
-    
-    'rest_framework',
-
-    
-    "contact",
-    "forum",
-
-    "django_browser_reload",
-    "save_post",
+   
     'django_tailwind_cli',
     
+    "unipass_app"
+    
 ]
-
-
-REST_FRAMEWORK = {
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.AllowAny',
-    ],
-    'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework.authentication.SessionAuthentication',
-        'rest_framework.authentication.BasicAuthentication',
-    ],
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 5
-}
 
 
 
@@ -78,7 +51,6 @@ UNFOLD = {
     "SITE_HEADER_TEXT": "TechLife Admin Dashboard",  # text to show next to logo
     "SITE_TITLE": "TechLife Control Panel",  # browser tab title
     "SITE_LOGO": "/static/image/logo-front.PNG",
-    # "SITE_FAVICON": "/static/image/company_logo.PNG",
     "SHOW_APP_NAME": True,
 }
 
@@ -92,7 +64,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     
-    "django_browser_reload.middleware.BrowserReloadMiddleware", 
 
     "django_htmx.middleware.HtmxMiddleware",
 ]
@@ -109,8 +80,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "blog_post.context_processors.all_category",
-                "blog_post.context_processors.timezone_info",
+       
             ],
         },
     },
@@ -169,31 +139,11 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
-# Default primary key field type
-# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-AUTH_USER_MODEL = "accounts.CustomUserModel"
-
-
-AUTHENTICATION_BACKENDS = [
-    # "accounts.authentication.EmailBackend",
-    "django.contrib.auth.backends.ModelBackend",
-]
 
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-
-"""My App password not working"""
-
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "smtp.gmail.com"
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "munnahowlader06@gmail.com"
-EMAIL_HOST_PASSWORD = "vomplbjmrelotvpu"
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 

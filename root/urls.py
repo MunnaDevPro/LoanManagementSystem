@@ -6,18 +6,9 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # path("__reload__/", include("django_browser_reload.urls")),  # Temporarily commented - install django-browser-reload
-    path("", include("blog_post.urls")),
-    path("account/", include("accounts.urls")),
-    path("contact/", include("contact.urls")),
-    # path("comment/", include("comments.urls")),
-    path("forum/", include("forum.urls")),
-    # path("comments/", include("comments.urls")),
     
-    path('api-auth/', include('rest_framework.urls')),
-    path('api/blog/', include('blog_post.api_urls')),
+    path("", include("unipass_app.urls"))
 
-    path("__reload__/", include("django_browser_reload.urls")),
 
 ]
 if settings.DEBUG:
