@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django_extensions",
    
     'django_tailwind_cli',
+    'django_browser_reload',
     
     "unipass_app"
     
@@ -64,6 +65,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     
+    "django_browser_reload.middleware.BrowserReloadMiddleware",
 
     "django_htmx.middleware.HtmxMiddleware",
 ]

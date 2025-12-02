@@ -75,6 +75,10 @@
 
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
 
+    {% comment %} cloudflare {% endcomment %}
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
     <!-- Poppins Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -84,6 +88,14 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     {% block extra_head %} {% endblock extra_head %}
+
+
+    <style>
+        html, body {
+  overflow-x: hidden;
+}
+
+    </style>
 
 </head>
 
@@ -96,7 +108,7 @@
 
 
         <!-- Main Content -->
-        <main id="container" class="container mt-9 mx-auto flex-grow min-h-[calc(100vh-128px)] py-6 bg-white">
+        <main id="container" class="container mx-auto flex-grow min-h-[calc(100vh-128px)] py-6 bg-white">
 
             {% block content %}
          
