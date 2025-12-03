@@ -26,6 +26,10 @@
         opacity: 1;
         z-index: 10;
     }
+
+    .carousel-dot[data-slide="0"] {
+        background-color: rgb(59 130 246 / 0.8) !important;
+    }
 </style>
 
 <section class=" relative lg:h-[600px] overflow-hidden hero-background-pattern rounded-2xl mt-2">
@@ -234,41 +238,51 @@
         function showSlide(slideIndex) {
             // Ensure slideIndex wraps around correctly
             currentSlide = (slideIndex + slides.length) % slides.length;
+            
             // --- 1. Reset all slides and animations ---
-            slides.forEach((slide, index) => {
+            slides.forEach((slide) => {
                 slide.style.opacity = '0';
                 slide.style.zIndex = '0';
+                
                 // Remove animation classes to allow them to be re-applied for the transition
-                slide.querySelector('.animate-slide-in-left') ? .classList.remove(
-                    'animate-slide-in-left');
-                slide.querySelector('.animate-slide-in-right') ? .classList.remove(
-                    'animate-slide-in-right');
+                // This targets the specific elements that have the animation classes
+                slide.querySelector('.text-left')?.classList.remove('animate-slide-in-left');
+                slide.querySelector('.relative.animate-slide-in-right')?.classList.remove('animate-slide-in-right');
+                
+                // Also remove pop-in animations from the inner cards
+                slide.querySelectorAll('.animate-pop-in').forEach(el => el.classList.remove('animate-pop-in'));
             });
+
             // --- 2. Update active slide (currentSlide) ---
             const activeSlide = slides[currentSlide];
             activeSlide.style.opacity = '1';
             activeSlide.style.zIndex = '10';
+
             // Re-apply animation classes to trigger them on the new slide
             const leftElement = activeSlide.querySelector('.text-left');
             const rightElement = activeSlide.querySelector('.relative.animate-slide-in-right');
-            // Note: You need a way to re-trigger the CSS animation, 
-            // often by removing and re-adding the class or relying on 
-            // the opacity/zIndex change for transition. 
-            // I'm assuming your Tailwind/Django setup is where 
-            // 'animate-slide-in-left' is defined as an animation. 
-            // For a robust solution, you might need to use a short delay 
-            // or an auxiliary class, but for now, re-adding the class is the standard approach.
-            if (leftElement) leftElement.classList.add('animate-slide-in-left');
-            if (rightElement) rightElement.classList.add('animate-slide-in-right');
+            const popInElements = activeSlide.querySelectorAll('.animate-pop-in');
+
+            // Using requestAnimationFrame to force a repaint/re-flow, which is crucial 
+            // for reliably re-triggering CSS keyframe animations.
+            requestAnimationFrame(() => {
+                if (leftElement) leftElement.classList.add('animate-slide-in-left');
+                if (rightElement) rightElement.classList.add('animate-slide-in-right');
+                popInElements.forEach(el => el.classList.add('animate-pop-in'));
+            });
+            
             // --- 3. Update Dots ---
             dots.forEach((dot, index) => {
                 // Reset all dots to inactive style
-                dot.classList.remove('bg-blue-500'); // Use a general active color
+                dot.classList.remove('bg-blue-500', 'bg-primary-blue/80');
                 dot.classList.add('bg-gray-300/80');
+                
                 // Apply active style to the current dot
                 if (index === currentSlide) {
                     dot.classList.remove('bg-gray-300/80');
-                    dot.classList.add('bg-blue-500'); // Use a guaranteed active color
+                    // Use a Tailwind utility that is definitely defined (e.g., bg-blue-500)
+                    // If 'bg-primary-blue/80' works in your setup, use that one.
+                    dot.classList.add('bg-blue-500'); 
                 }
             });
         }

@@ -1,0 +1,95 @@
+
+{% load static %}
+<section class="bg-white py-1 px-4">
+    <div class="max-w-7xl mx-auto">
+        <!-- Title -->
+        <h2 class="text-4xl font-bold text-center text-gray-800 mb-8">Channel Partners</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+            <!-- Left Side - Cards -->
+            <div class="grid grid-cols-2 gap-3 max-w-md lg:ml-16 lg:mt-8">
+                <!-- Blue Card - Student Nationalities -->
+                <div data-aos="fade-right" data-aos-duration="600" class="bg-blue-600 text-white rounded-xl p-5 shadow-lg h-[200px] flex flex-col justify-center">
+                    <div class="flex items-center space-x-1 ml-5 mb-2">
+                        <svg class="w-7 h-7 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                        <div class="text-3xl font-bold">150+</div>
+                    </div>
+
+                    <div class="text-sm leading-tight ml-10">
+                        Student<br>Nationalities
+                    </div>
+                </div>
+
+                <!-- Image Card - Man with Coffee -->
+                <div data-aos="zoom-in-up" data-aos-duration="600" class="rounded-xl overflow-hidden shadow-sm row-span-2 h-[415px]">
+                    <img src="{% static 'image/professional_man.png' %}"
+                        alt="Business professional" class="w-full h-[470px] object-cover ">
+                </div>
+
+                <!-- Green Card - Woman with Tablet (Spans 2 rows) -->
+                <div data-aos="fade-right" data-aos-duration="600" class="rounded-xl overflow-hidden shadow-sm row-span-2 relative h-[200px]">
+                    <div class="absolute inset-0 bg-gradient-to-br from-teal-700/10 to-transparent z-10"></div>
+                    <img src="{% static 'image/professional_women.png' %}"
+                        alt="Professional woman" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Right Side - Content -->
+            <div class="lg:mr-16 -mt-16">
+                <div data-aos="fade-left" data-aos-duration="500" class="text-blue-600 font-semibold text-sm uppercase tracking-wide mb-3">IMMIGRATION PARTNERS</div>
+                <h3 data-aos="fade-left" data-aos-duration="500" class="text-4xl font-bold text-gray-800 mb-8">How We Help Our Partner Agencies</h3>
+
+                <!-- Features List -->
+                <div class="space-y-3 mb-8">
+                    <!-- Feature 1 -->
+                    <div data-aos="fade-left" data-aos-duration="600" class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-gray-700">Expand your reach with visa services to 50+ countries worldwide</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div data-aos="fade-left" data-aos-duration="700" class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-gray-700">Streamline application processing and increase approval rates by 25%
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div data-aos="fade-left" data-aos-duration="800" class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-gray-700">Access expert immigration consultants and reduce processing time by 40%
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <button
+                    class="bg-blue-500 hover:bg-blue-600 text-white text-[14px] px-6 py-3 rounded-lg shadow-sm transition-colors duration-200">
+                    Partner with Us
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
