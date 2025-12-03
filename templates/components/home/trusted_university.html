@@ -1,0 +1,554 @@
+{% load static %}
+
+<section class="py-16 md:py-24 rounded-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+        <p class="text-sm font-semibold text-blue-600 uppercase tracking-wider mb-2">
+            TRUSTED PARTNERS
+        </p>
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-gray-900 mb-10">
+                Trusted by <span class="text-blue-600">1,500+</span> Universities, Colleges,
+                and Schools Worldwide
+            </h2>
+        </div>
+
+        {% comment %} country name {% endcomment %}
+        <div
+            class="inline-flex flex-wrap justify-center p-2 bg-white rounded-3xl shadow-sm border border-blue-400 mb-12 space-x-2">
+            <button id="tab-australia" data-country="AU" class="tab-button px-5 py-2.5 rounded-3xl text-base font-semibold transition-all duration-200 
+                           flex items-center space-x-2 bg-blue-600 text-white shadow-md hover:bg-blue-700">
+                <img src="{% static 'image/country/australia.png' %}" alt="Australia flag" class="w-5 h-5 rounded-full">
+                <span>Australia</span>
+            </button>
+
+            <button id="tab-canada" data-country="CA" class="tab-button px-5 py-2.5 rounded-3xl text-base font-semibold transition-all duration-200 
+                           flex items-center space-x-2 text-gray-600 hover:bg-gray-100">
+                <img src="{% static 'image/country/canada.png' %}" alt="Canada flag" class="w-5 h-5 rounded-full">
+                <span>Canada</span>
+            </button>
+
+            <button id="tab-germany" data-country="GM" class="tab-button px-5 py-2.5 rounded-3xl text-base font-semibold transition-all duration-200 
+                           flex items-center space-x-2 text-gray-600 hover:bg-gray-100">
+                <img src="{% static 'image/country/germany.png'' %}" alt="Germany flag" class="w-5 h-5 rounded-full">
+                <span>Germany</span>
+            </button>
+
+            <button id="tab-ireland" data-country="IE" class="tab-button px-5 py-2.5 rounded-3xl text-base font-semibold transition-all duration-200 
+                           flex items-center space-x-2 text-gray-600 hover:bg-gray-100">
+                <img src="{% static 'image/country/Ireland.png' %}" alt="Ireland flag" class="w-5 h-5 rounded-full">
+                <span>Ireland</span>
+            </button>
+
+            <button id="tab-usa" data-country="US" class="tab-button px-5 py-2.5 rounded-3xl text-base font-semibold transition-all duration-200 
+                           flex items-center space-x-2 text-gray-600 hover:bg-gray-100 hidden sm:flex">
+                <img src="{% static 'image/country/United_states.png' %}" alt="United States flag"
+                    class="w-5 h-5 rounded-full">
+                <span>United States</span>
+            </button>
+
+            <button id="tab-uk" data-country="UK" class="tab-button px-5 py-2.5 rounded-3xl text-base font-semibold transition-all duration-200 
+                           flex items-center space-x-2 text-gray-600 hover:bg-gray-100 hidden sm:flex">
+                <img src="{% static 'image/country/United_Kingdom.png' %}" alt="United Kingdom flag"
+                    class="w-5 h-5 rounded-full">
+                <span>United Kingdom</span>
+            </button>
+        </div>
+
+        <div id="university-content" class="min-h-[400px]">
+
+            <div id="content-AU" class="grid grid-cols-1 md:grid-cols-4 gap-6 tab-content">
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/griffith_exterior.jpg' %}"
+                            alt="Exterior of Griffith University Business School" class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/griffith_logo.png' %}" alt="Griffith University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Griffith University</h3>
+                                <p class="text-sm text-gray-500">Southport, Queensland, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Founded in 1971, Griffith University has become a highly-ranked university with an
+                            international outlook. Their teaching and research spans six campuses in South East
+                            Queensland and all disciplines...
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/latrobe_exterior.jpg' %}"
+                            alt="Exterior of La Trobe University building" class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/latrobe_logo.png' %}" alt="La Trobe University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">La Trobe University</h3>
+                                <p class="text-sm text-gray-500">Bundoora, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Focused on creating a culture of safety, inclusivity, and academic excellence, La Trobe
+                            University works to cater to the needs of their community and support students studying with
+                            them.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/deakin_exterior.jpg' %}"
+                            alt="Students walking on an elevated walkway at Deakin University"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/deakin_logo.png' %}" alt="Deakin University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Deakin University</h3>
+                                <p class="text-sm text-gray-500">Geelong, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Deakin University, founded in 1974, is ranked in the top 1% of universities worldwide (ARWU
+                            Rankings, 2020) and is one of the top 50 young universities (QS World University Rankings
+                            Top 50...
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/deakin_exterior.jpg' %}"
+                            alt="Students walking on an elevated walkway at Deakin University"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/deakin_logo.png' %}" alt="Deakin University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Deakin University</h3>
+                                <p class="text-sm text-gray-500">Geelong, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Deakin University, founded in 1974, is ranked in the top 1% of universities worldwide (ARWU
+                            Rankings, 2020) and is one of the top 50 young universities (QS World University Rankings
+                            Top 50...
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="content-IE" class="grid grid-cols-1 md:grid-cols-3 gap-8 tab-content hidden">
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/dbs_exterior.jpg' %}"
+                            alt="Group of students at Dublin Business School" class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/dbs_logo.png' %}" alt="DBS logo" class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Dublin Business School</h3>
+                                <p class="text-sm text-gray-500">Dublin, County of Dublin, IE</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Founded in 1975, Dublin Business School specialises in the provision of career-focused
+                            education. The school has evolved over the years, expanding their offerings to meet the
+                            demand of various sectors.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/ucc_interior.jpg' %}"
+                            alt="Students studying at a bright library in University College Cork"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/ucc_logo.png' %}" alt="UCC logo" class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">University College Cork</h3>
+                                <p class="text-sm text-gray-500">Cork, County of Cork, IE</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            On a limestone bluff overlooking the River Lee in Ireland is University College Cork (UCC).
+                            Its motto "Where Finnbarr Taught, Let Munster Learn," refers to the 6th century Saint
+                            Finnbarr, whose monastery ...
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/tcd_exterior.jpg' %}"
+                            alt="Students standing outside the historic buildings of Trinity College Dublin"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/tcd_logo.png' %}" alt="Trinity College Dublin logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Trinity College Dublin</h3>
+                                <p class="text-sm text-gray-500">Dublin, County of Dublin, IE</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Trinity College Dublin offers undergraduate and postgraduate courses across all major
+                            disciplines such as arts and humanities, business, law, engineering, science, maths and
+                            health sciences.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/tcd_exterior.jpg' %}"
+                            alt="Students standing outside the historic buildings of Trinity College Dublin"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/tcd_logo.png' %}" alt="Trinity College Dublin logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Trinity College Dublin</h3>
+                                <p class="text-sm text-gray-500">Dublin, County of Dublin, IE</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Trinity College Dublin offers undergraduate and postgraduate courses across all major
+                            disciplines such as arts and humanities, business, law, engineering, science, maths and
+                            health sciences.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="content-CA" class="grid grid-cols-1 md:grid-cols-4 gap-6 tab-content">
+
+                <div
+                    class="p-3 border border-gray-200 bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'image/university/canada/toronto.jpg' %}"
+                            alt="Exterior of University of Toronto building" class="rounded-md w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="mt-2">
+                        <div class="flex items-start mb-4">
+                            <img src="{% static 'image/university/canada/toronto_logo.png' %}" alt="University of Toronto logo"
+                                class="w-10 h-10">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 line-clamp-1 cursor-pointer">University of Toronto (U of T)</h3>
+                                <p class="text-sm text-gray-500 -ml-10">Toronto, Ontario, Canada</p>
+                            </div>
+                        </div>
+                        <p class="mb-4 pl-2 text-gray-600 text-sm leading-relaxed text-left line-clamp-3">
+                            U of T is Canada's top-ranked public research university and a global leader in medical
+                            research and artificial intelligence. It is renowned for its academic breadth and
+                            historically significant discoveries, such as insulin and stem cells.
+                        </p>
+                    </div>
+                </div>
+
+                
+
+            </div>
+
+            <div id="content-US" class="grid grid-cols-1 md:grid-cols-4 gap-6 tab-content">
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/latrobe_exterior.jpg' %}"
+                            alt="Exterior of La Trobe University building" class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/latrobe_logo.png' %}" alt="La Trobe University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">La Trobe University</h3>
+                                <p class="text-sm text-gray-500">Bundoora, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Focused on creating a culture of safety, inclusivity, and academic excellence, La Trobe
+                            University works to cater to the needs of their community and support students studying with
+                            them.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/deakin_exterior.jpg' %}"
+                            alt="Students walking on an elevated walkway at Deakin University"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/deakin_logo.png' %}" alt="Deakin University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Deakin University</h3>
+                                <p class="text-sm text-gray-500">Geelong, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Deakin University, founded in 1974, is ranked in the top 1% of universities worldwide (ARWU
+                            Rankings, 2020) and is one of the top 50 young universities (QS World University Rankings
+                            Top 50...
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/deakin_exterior.jpg' %}"
+                            alt="Students walking on an elevated walkway at Deakin University"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/deakin_logo.png' %}" alt="Deakin University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Deakin University</h3>
+                                <p class="text-sm text-gray-500">Geelong, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Deakin University, founded in 1974, is ranked in the top 1% of universities worldwide (ARWU
+                            Rankings, 2020) and is one of the top 50 young universities (QS World University Rankings
+                            Top 50...
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="content-UK" class="grid grid-cols-1 md:grid-cols-4 gap-6 tab-content">
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/deakin_exterior.jpg' %}"
+                            alt="Students walking on an elevated walkway at Deakin University"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/deakin_logo.png' %}" alt="Deakin University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Deakin University</h3>
+                                <p class="text-sm text-gray-500">Geelong, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Deakin University, founded in 1974, is ranked in the top 1% of universities worldwide (ARWU
+                            Rankings, 2020) and is one of the top 50 young universities (QS World University Rankings
+                            Top 50...
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/deakin_exterior.jpg' %}"
+                            alt="Students walking on an elevated walkway at Deakin University"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/deakin_logo.png' %}" alt="Deakin University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Deakin University</h3>
+                                <p class="text-sm text-gray-500">Geelong, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Deakin University, founded in 1974, is ranked in the top 1% of universities worldwide (ARWU
+                            Rankings, 2020) and is one of the top 50 young universities (QS World University Rankings
+                            Top 50...
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="content-GM" class="grid grid-cols-1 md:grid-cols-4 gap-6 tab-content">
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/deakin_exterior.jpg' %}"
+                            alt="Students walking on an elevated walkway at Deakin University"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/deakin_logo.png' %}" alt="Deakin University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Deakin University</h3>
+                                <p class="text-sm text-gray-500">Geelong, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Deakin University, founded in 1974, is ranked in the top 1% of universities worldwide (ARWU
+                            Rankings, 2020) and is one of the top 50 young universities (QS World University Rankings
+                            Top 50...
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{% static 'university_images/deakin_exterior.jpg' %}"
+                            alt="Students walking on an elevated walkway at Deakin University"
+                            class="w-full h-full object-cover">
+                        <span
+                            class="absolute top-3 left-3 bg-white text-xs font-bold text-gray-800 px-3 py-1 rounded-full shadow-sm">Featured</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="{% static 'logos/deakin_logo.png' %}" alt="Deakin University logo"
+                                class="w-8 h-8 mr-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Deakin University</h3>
+                                <p class="text-sm text-gray-500">Geelong, Victoria, AU</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-left">
+                            Deakin University, founded in 1974, is ranked in the top 1% of universities worldwide (ARWU
+                            Rankings, 2020) and is one of the top 50 young universities (QS World University Rankings
+                            Top 50...
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-12">
+                <a id="explore-button" href="#"
+                    class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 shadow-md transition-colors duration-200">
+                    Explore More Australian Institutions
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const exploreButton = document.getElementById('explore-button');
+        // Function to handle tab switching
+        function switchTab(targetCountry) {
+            // 1. Remove active state from all buttons and apply it to the target
+            tabButtons.forEach(button => {
+                const countryCode = button.getAttribute('data-country');
+                if (countryCode === targetCountry) {
+                    // Apply active styles
+                    button.classList.remove('text-gray-600', 'hover:bg-gray-100');
+                    button.classList.add('bg-blue-600', 'text-white', 'shadow-md', 'hover:bg-blue-700');
+                } else {
+                    // Remove active styles
+                    button.classList.remove('bg-blue-600', 'text-white', 'shadow-md',
+                        'hover:bg-blue-700');
+                    button.classList.add('text-gray-600', 'hover:bg-gray-100');
+                }
+            });
+            // Hide all content and show only the target content
+            tabContents.forEach(content => {
+                if (content.id === `content-${targetCountry}`) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+            // Update the Explore button text (Example: Australia -> Australian)
+            let countryName = targetCountry === 'AU' ? 'Australian' :
+                targetCountry === 'CA' ? 'Canadian' :
+                targetCountry === 'DE' ? 'German' :
+                targetCountry === 'IE' ? 'Irish' :
+                targetCountry === 'US' ? 'United States' :
+                targetCountry === 'GM' ? 'Germany' :
+                targetCountry === 'UK' ? 'United Kingdom' : 'Global';
+            exploreButton.textContent = `Explore More ${countryName} Institutions`;
+            exploreButton.href = `/institutions/${targetCountry.toLowerCase()}`;
+        }
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const countryCode = button.getAttribute('data-country');
+                switchTab(countryCode);
+            });
+        });
+        switchTab('AU');
+    });
+</script>
