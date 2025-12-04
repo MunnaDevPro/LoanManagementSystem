@@ -7,8 +7,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-
-
     <!-- Primary Meta Tags -->
     <title>
         {% block title %}
@@ -26,8 +24,10 @@
         content="{% block og_title %}{% block title_for_socials %}{{ self.title }}{% endblock %}{% endblock %}" />
     <meta property="og:description"
         content="{% block og_description %}{% block description_for_socials %}{{ self.meta_description }}{% endblock %}{% endblock %}" />
-    {% comment %} <meta property="og:image"
-        content="{% block og_image %}{% static 'images/default_og_image.png' %}{% endblock og_image %}" /> {% endcomment %}
+    {% comment %}
+    <meta property="og:image"
+        content="{% block og_image %}{% static 'images/default_og_image.png' %}{% endblock og_image %}" />
+    {% endcomment %}
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -43,10 +43,8 @@
     {% csrf_token %}
     <meta name="csrf-token" content="{{ csrf_token }}" />
 
-
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="{% static 'css/output.css' %}" />
-
 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
@@ -61,13 +59,11 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
 
     {% comment %} AOS animation {% endcomment %}
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
 
     {% comment %} icon {% endcomment %}
 
@@ -76,8 +72,7 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
 
     {% comment %} cloudflare {% endcomment %}
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Poppins Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -89,54 +84,50 @@
 
     {% block extra_head %} {% endblock extra_head %}
 
-
     <style>
-        html, body {
-  overflow-x: hidden;
-}
+        :root {
+            --unipass-logo-color: #1d4ed8;
+            --unipass-text-color: #1f2937;
+        }
 
+        html,
+        body {
+            overflow-x: hidden;
+        }
     </style>
 
 </head>
 
 <body class="font-inter leading-normal tracking-normal bg-white">
 
-
-
     {% include 'include/navbar.html' %}
 
+    <!-- Main Content -->
+    <main id="container" class="container mx-auto flex-grow min-h-[calc(100vh-128px)] py-6 bg-white">
 
+        {% block content %}
 
-        <!-- Main Content -->
-        <main id="container" class="container mx-auto flex-grow min-h-[calc(100vh-128px)] py-6 bg-white">
+        {% endblock content %}
 
-            {% block content %}
-         
-            {% endblock content %}
-
-        </main>
+    </main>
 
     {% include 'include/footer.html' %}
 
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
 
-        <script src="https://unpkg.com/lucide@latest"></script>
-        <script>
-            lucide.createIcons();
-        </script>
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
+    <!-- Script js -->
+    <script src="{% static 'js/script.js' %}"></script>
 
-        <!-- HTMX -->
-        <script src="https://unpkg.com/htmx.org@1.9.12"></script>
-        <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-
-
-        <!-- Script js -->
-        <script src="{% static 'js/script.js' %}"></script>
-
-        <script>
-            AOS.init();
-        </script>
+    <script>
+        AOS.init();
+    </script>
 </body>
 
 </html>

@@ -1,11 +1,11 @@
 {% load static %}
 
-<section class="relative z-20 lg:-mt-14 w-full sm:mt-[70px]">
+<section class="relative z-20 lg:-mt-12 w-full sm:mt-[70px]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6  lg:px-8">
-        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm ring-1 ring-blue-300">
+        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-300">
 
             <div class="text-center mb-6">
-                <h2 class="text-2xl font-extrabold text-gray-800">
+                <h2 class="text-2xl font-extrabold text-[var(--unipass-logo-color)]">
                     Find Your Ideal Study Destination
                 </h2>
                 <p class="text-sm text-gray-500 mt-1">
@@ -19,42 +19,48 @@
                     <label for="study-field" class="sr-only">What would you like to study?</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <svg class="h-6 w-6 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            <svg class="h-6 w-6 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
                         </div>
-                        <input id="study-field" name="study-field" type="text" placeholder="What would you like to study?"
-                            class="block w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 text-lg shadow-sm"
+                        <input id="study-field" name="study-field" type="text"
+                            placeholder="What would you like to study?"
+                            class="block w-full pl-12 pr-4 py-2 border border-gray-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 text-lg shadow-sm"
                             required>
                     </div>
                 </div>
 
                 <div class="w-full lg:w-72 flex-shrink-0">
-    <label for="country-select" class="sr-only">Destination Country</label>
-    <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <i class="fa-solid fa-earth-africa"></i>
-        </div>
-        <select id="country-select" name="country"
-            class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 text-lg shadow-sm appearance-none"
-            required>
-            <option value="" disabled selected>Select Country</option>
-            <option value="germany">Germany</option>
-            <option value="canada">Canada</option>
-            <option value="australia">Australia</option>
-            <option value="usa">USA</option>
-            <option value="uk">UK</option>
-        </select>
-        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-            <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-            </svg>
-        </div>
-    </div>
-</div>
+                    <label for="country-select" class="sr-only">Destination Country</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-earth-africa"></i>
+                        </div>
+                        <select id="country-select" name="country"
+                            class="block w-full pl-10 pr-10 py-2 border border-gray-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 text-lg shadow-sm appearance-none"
+                            required>
+                            <option value="" disabled selected>Select Country</option>
+                            <option value="germany">Germany</option>
+                            <option value="canada">Canada</option>
+                            <option value="australia">Australia</option>
+                            <option value="usa">USA</option>
+                            <option value="uk">UK</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                                fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
 
                 <button type="submit"
-                    class="cursor-pointer w-full lg:w-auto px-8 py-3 border border-transparent text-lg font-medium rounded-xl text-white bg-blue-500 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-sm flex-shrink-0">
+                    class="cursor-pointer w-full text-white lg:w-auto px-8 py-2 border text-md font-medium border-blue-400 bg-blue-500 rounded-xl text-[var(--unipass-text-color)]  focus:outline-none focus:ring-2 focus:ring-offset-2 shadow-sm flex-shrink-0">
                     Search
                 </button>
             </form>

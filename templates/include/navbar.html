@@ -62,18 +62,18 @@
 </style>
 
 <!-- Fixed Navbar -->
-<section id="navbar" class="w-full">
+<section id="navbar" class="w-full mx-auto">
     <nav class="bg-white shadow-md transition-shadow duration-300">
-        <div class="max-w-7xl mx-auto px-4">
+        <div class="container mx-auto px-4">
             <div class="flex items-center justify-between h-20">
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="{% url 'homepage' %}" class="flex items-center gap-2">
-                        <img src="{% static 'image/unipass-logo.png' %}" alt="Unipass" class="h-12"/>
-                        <div class="flex flex-col">
+                        <img src="{% static 'image/unipass-logo.png' %}" alt="Unipass" class="h-14"/>
+                        {% comment %} <div class="flex flex-col">
                             <span class="text-sm font-bold text-gray-800">UNIPASS</span>
                             <span class="text-xs text-blue-600 font-medium">IMMIGRATION</span>
-                        </div>
+                        </div> {% endcomment %}
                     </a>
                 </div>
 
@@ -82,17 +82,17 @@
                     <a href="#" class="nav-link">Home</a>
                     <a href="#about" class="nav-link">About</a>
                     <a href="#services" class="nav-link">Services</a>
-                    <a href="#countries" class="nav-link">Countries</a>
+                    <a href="#countries" class="nav-link">Destination</a>
                     <a href="#testimonials" class="nav-link">Testimonials</a>
                     <a href="#assessment" class="nav-link">Free Assessment</a>
                 </div>
 
                 <!-- CTA Buttons & Mobile Menu -->
                 <div class="flex items-center gap-3">
-                    <a href="#assessment" class="hidden md:inline-block px-4 py-2 border border-blue-600 text-blue-600 rounded text-sm font-medium hover:bg-blue-50 transition">
+                    <a href="#assessment" class="hidden md:inline-block px-4 py-2 border border-[var(--unipass-logo-color)] text-[var(--unipass-logo-color)] rounded text-sm font-medium hover:bg-blue-50 transition">
                         Free Consultation   
                     </a>
-                    <a href="#contact" class="hidden md:inline-block bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium hover:bg-blue-700 transition">
+                    <a href="#contact" class="hidden md:inline-block bg-[var(--unipass-logo-color)] text-white px-4 py-2 rounded text-sm font-medium hover:bg-blue-700 transition">
                         Contact Us
                     </a>
                     
