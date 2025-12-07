@@ -1,54 +1,116 @@
 {% load static %}
 
 <style>
-    /* Navbar fixed positioning and z-index */
+     :root {
+        --unipass-logo-color: #2563eb;
+    }
+    /* Smooth scroll */
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    /* Navbar fixed positioning */
+    
     #navbar {
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
-        z-index: 1000; /* Increased z-index */
-        background-color: white;
+        z-index: 1000;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    
-    #navbar nav {
-        transition: all 0.3s ease;
-    }
-    
     /* Navbar scroll effect */
-    #navbar.scrolled {
-        background-color: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(10px);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    }
     
-    /* Navbar link animations */
+    #navbar.scrolled {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+    }
+    /* Modern nav link with underline animation */
+    
     .nav-link {
         position: relative;
         padding: 0.5rem 0;
-        transition: color 0.3s ease;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        color: #374151;
     }
     
     .nav-link::after {
         content: '';
         position: absolute;
-        bottom: 0;
-        left: 0;
+        bottom: -2px;
+        left: 50%;
         width: 0;
         height: 2px;
-        background: #2563eb;
-        transition: width 0.3s ease;
+        background: linear-gradient(90deg, #2563eb, #3b82f6);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: translateX(-50%);
+    }
+    
+    .nav-link:hover {
+        color: #2563eb;
     }
     
     .nav-link:hover::after {
         width: 100%;
     }
+    /* Dropdown Menu Styles */
     
-    /* Mobile menu styles */
+    .dropdown {
+        position: relative;
+    }
+    
+    .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 1rem);
+        left: 50%;
+        transform: translateX(-50%) translateY(-10px);
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        min-width: 240px;
+        overflow: hidden;
+    }
+    
+    .dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+    
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        color: #374151;
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+    }
+    
+    .dropdown-item:hover {
+        background: linear-gradient(90deg, rgba(37, 99, 235, 0.05), transparent);
+        border-left-color: #2563eb;
+        color: #2563eb;
+        transform: translateX(4px);
+    }
+    
+    .dropdown-item svg {
+        transition: transform 0.3s ease;
+    }
+    
+    .dropdown-item:hover svg {
+        transform: scale(1.1);
+    }
+    /* Mobile menu animation */
+    
     @keyframes slideDown {
         from {
             opacity: 0;
-            transform: translateY(-10px);
+            transform: translateY(-20px);
         }
         to {
             opacity: 1;
@@ -57,71 +119,440 @@
     }
     
     .mobile-menu {
-        animation: slideDown 0.3s ease-out;
+        animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .mobile-menu-item {
+        transform: translateX(-20px);
+        opacity: 0;
+        animation: slideInLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    
+    .mobile-menu-item:nth-child(1) {
+        animation-delay: 0.05s;
+    }
+    
+    .mobile-menu-item:nth-child(2) {
+        animation-delay: 0.1s;
+    }
+    
+    .mobile-menu-item:nth-child(3) {
+        animation-delay: 0.15s;
+    }
+    
+    .mobile-menu-item:nth-child(4) {
+        animation-delay: 0.2s;
+    }
+    
+    .mobile-menu-item:nth-child(5) {
+        animation-delay: 0.25s;
+    }
+    
+    .mobile-menu-item:nth-child(6) {
+        animation-delay: 0.3s;
+    }
+    
+    @keyframes slideInLeft {
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    /* Hamburger menu animation */
+    
+    .hamburger {
+        width: 24px;
+        height: 20px;
+        position: relative;
+        cursor: pointer;
+    }
+    
+    .hamburger span {
+        display: block;
+        position: absolute;
+        height: 2px;
+        width: 100%;
+        background: #374151;
+        border-radius: 2px;
+        opacity: 1;
+        left: 0;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hamburger span:nth-child(1) {
+        top: 0;
+    }
+    
+    .hamburger span:nth-child(2) {
+        top: 9px;
+    }
+    
+    .hamburger span:nth-child(3) {
+        top: 18px;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        top: 9px;
+        transform: rotate(135deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+        left: -60px;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        top: 9px;
+        transform: rotate(-135deg);
+    }
+    /* Button hover effects */
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(37, 99, 235, 0.35);
+    }
+    
+    .btn-secondary {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .btn-secondary:hover {
+        background: rgba(37, 99, 235, 0.05);
+        transform: translateY(-2px);
+    }
+    /* Mobile dropdown */
+    
+    .mobile-dropdown-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .mobile-dropdown-content.active {
+        max-height: 400px;
     }
 </style>
 
 <!-- Fixed Navbar -->
-<section id="navbar" class="w-full mx-auto">
-    <nav class="bg-white shadow-md transition-shadow duration-300">
-        <div class="container mx-auto px-4">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <div class="flex items-center">
-                    <a href="{% url 'homepage' %}" class="flex items-center gap-2">
-                        <img src="{% static 'image/unipass-logo.png' %}" alt="Unipass" class="h-14"/>
-                        {% comment %} <div class="flex flex-col">
-                            <span class="text-sm font-bold text-gray-800">UNIPASS</span>
-                            <span class="text-xs text-blue-600 font-medium">IMMIGRATION</span>
-                        </div> {% endcomment %}
+<section id="navbar" class="mx-auto w-full bg-white">
+    <nav class="container mx-auto px-4">
+        <div class="flex items-center justify-between h-20">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <a href="{% url 'homepage' %}" class="flex items-center gap-2 group">
+                    <img src="{% static 'image/unipass-logo.png' %}" alt="Unipass" class="h-14 transform transition-transform group-hover:scale-105" />
+                </a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+
+                <!-- Services Dropdown -->
+                <div class="dropdown">
+                    <a href="#services" class="nav-link flex items-center gap-1">
+                        Services
+                        <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
                     </a>
+
+                    <!-- Dropdown Menu -->
+                    <div class="dropdown-menu">
+                        <a href="#visa" class="dropdown-item">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>Student Visa</span>
+                        </a>
+                        <!-- <a href="#immigration" class="dropdown-item">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
+                            </svg>
+                            <span>Immigration Services</span>
+                        </a>
+                        <a href="#work-permit" class="dropdown-item">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Work Permit</span>
+                        </a>
+                        <a href="#study-abroad" class="dropdown-item">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                            <span>Study Abroad</span>
+                        </a> -->
+                    </div>
                 </div>
 
-                <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-700">
-                    <a href="#" class="nav-link">Home</a>
-                    <a href="#about" class="nav-link">About</a>
-                    <a href="#services" class="nav-link">Services</a>
-                    <a href="#countries" class="nav-link">Destination</a>
-                    <a href="#testimonials" class="nav-link">Testimonials</a>
-                    <a href="#assessment" class="nav-link">Free Assessment</a>
-                </div>
+                <!-- destination dropdown -->
+                <!-- Desktop Destination Dropdown -->
+                <div class="dropdown">
+                    <a href="#countries" class="nav-link flex items-center gap-1">
+                        Destination
+                        <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </a>
 
-                <!-- CTA Buttons & Mobile Menu -->
-                <div class="flex items-center gap-3">
-                    <a href="#assessment" class="hidden md:inline-block px-4 py-2 border border-[var(--unipass-logo-color)] text-[var(--unipass-logo-color)] rounded text-sm font-medium hover:bg-blue-50 transition">
-                        Free Consultation   
-                    </a>
-                    <a href="#contact" class="hidden md:inline-block bg-[var(--unipass-logo-color)] text-white px-4 py-2 rounded text-sm font-medium hover:bg-blue-700 transition">
-                        Contact Us
-                    </a>
-                    
-                    <button id="mobile-menu-button" class="md:hidden p-2">
-                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    <!-- Dropdown Menu -->
+                    <div class="dropdown-menu ">
+                        <a href="{% url 'country_page' %}" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
+                            <svg width="24" height="16" viewBox="0 0 600 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleCanada" class="flex-shrink-0 rounded shadow-sm">
+                                <title id="flagTitleCanada">Flag of Canada</title>
+
+                                <rect width="150" height="300" fill="#ff0000" />
+
+                                <rect x="150" width="300" height="300" fill="#ffffff" />
+
+                                <rect x="450" width="150" height="300" fill="#ff0000" />
+
+                                <path fill="#ff0000"
+                                    d="M300.003 129.5L255.454 114.735L265.485 143.5L251.107 141.22L282.809 157.903L275.69 173.5L287.5 170.5L299.886 186.297L311.97 170.5L323.82 173.5L316.634 157.903L348.513 141.22L334.025 143.5L344.02 114.735L300.003 129.5Z"
+                                    transform="scale(1.2) translate(-30, 20)" />
+                            </svg>
+
+                            <span>Canada</span>
+                        </a>
+                        <a href="#usa" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
+                            <svg width="24" height="13" viewBox="0 0 1900 1000" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleUSA" class="flex-shrink-0 rounded shadow-sm">
+                                <title id="flagTitleUSA">Flag of the United States of America</title>
+
+                                <rect width="1900" height="1000" fill="#ffffff" />
+
+                                <rect width="1900" height="76.923" fill="#B22234" />
+                                <rect y="153.846" width="1900" height="76.923" fill="#B22234" />
+                                <rect y="307.692" width="1900" height="76.923" fill="#B22234" />
+                                <rect y="461.538" width="1900" height="76.923" fill="#B22234" />
+                                <rect y="615.384" width="1900" height="76.923" fill="#B22234" />
+                                <rect y="769.23" width="1900" height="76.923" fill="#B22234" />
+                                <rect y="923.076" width="1900" height="76.923" fill="#B22234" />
+
+                                <rect width="760" height="538.46" fill="#3C3B6E" />
+
+                                <g fill="#ffffff">
+                                    <circle cx="100" cy="100" r="15" />
+                                    <circle cx="250" cy="100" r="15" />
+                                    <circle cx="400" cy="100" r="15" />
+                                    <circle cx="550" cy="100" r="15" />
+                                    <circle cx="700" cy="100" r="15" />
+
+                                    <circle cx="175" cy="200" r="15" />
+                                    <circle cx="325" cy="200" r="15" />
+                                    <circle cx="475" cy="200" r="15" />
+                                    <circle cx="625" cy="200" r="15" />
+
+                                    <circle cx="100" cy="300" r="15" />
+                                    <circle cx="250" cy="300" r="15" />
+                                    <circle cx="400" cy="300" r="15" />
+                                    <circle cx="550" cy="300" r="15" />
+                                    <circle cx="700" cy="300" r="15" />
+
+                                    <circle cx="175" cy="400" r="15" />
+                                    <circle cx="325" cy="400" r="15" />
+                                    <circle cx="475" cy="400" r="15" />
+                                    <circle cx="625" cy="400" r="15" />
+
+                                </g>
+                            </svg>
+
+                            <span>USA</span>
+                        </a>
+                        <a href="#uk" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
+                            <svg width="24" height="12" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleUK" class="flex-shrink-0 rounded shadow-sm">
+                                <title id="flagTitleUK">Flag of the United Kingdom - Union Jack</title>
+
+                                <rect width="1000" height="500" fill="#012169" />
+
+                                <path d="M0 488.948L990.165 11.052L1000 0V488.948L1000 500H0V488.948Z" fill="#C8102E" />
+                                <path d="M999.986 11.052L9.835 488.948L0 500V11.052L0 0H1000V11.052Z" fill="#C8102E" />
+
+                                <path
+                                    d="M0 0L37.79 0.77V500H0V0ZM962.21 0.77V500H1000V0H962.21ZM0 488.948L990.165 11.052L1000 0V488.948L1000 500H0V488.948Z"
+                                    fill="#ffffff" />
+                                <path d="M0 11.052V0H1000V11.052L990.165 488.948L0 488.948V11.052Z" fill="#ffffff" />
+
+                                <rect x="333.333" width="333.333" height="500" fill="#ffffff" />
+                                <rect y="166.667" width="1000" height="166.667" fill="#ffffff" />
+
+                                <rect x="400" width="200" height="500" fill="#C8102E" />
+                                <rect y="200" width="1000" height="100" fill="#C8102E" />
+
+                            </svg>
+
+                            <span>UK</span>
+                        </a>
+                        <a href="#australia" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
+                            <svg width="24" height="12" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleAustralia" class="flex-shrink-0 rounded shadow-sm">
+                                <title id="flagTitleAustralia">Flag of Australia</title>
+
+                                <rect width="1000" height="500" fill="#00008b" />
+
+                                <g transform="scale(0.5)">
+                                    <path
+                                        d="M0 0L37.79 0.77V500H0V0ZM962.21 0.77V500H1000V0H962.21ZM0 488.948L990.165 11.052L1000 0V488.948L1000 500H0V488.948Z"
+                                        fill="#ffffff" />
+                                    <path d="M0 11.052V0H1000V11.052L990.165 488.948L0 488.948V11.052Z"
+                                        fill="#ffffff" />
+
+                                    <path d="M0 488.948L990.165 11.052L1000 0V488.948L1000 500H0V488.948Z"
+                                        fill="#C8102E" />
+                                    <path d="M999.986 11.052L9.835 488.948L0 500V11.052L0 0H1000V11.052Z"
+                                        fill="#C8102E" />
+
+                                    <rect x="333.333" width="333.333" height="500" fill="#ffffff" />
+                                    <rect y="166.667" width="1000" height="166.667" fill="#ffffff" />
+
+                                    <rect x="400" width="200" height="500" fill="#C8102E" />
+                                    <rect y="200" width="1000" height="100" fill="#C8102E" />
+                                </g>
+
+                                <path fill="#ffffff"
+                                    d="M250,375 L288,326 L230,336 L278,287 L220,297 L268,248 L250,300 L232,248 L280,297 L222,287 L270,336 L212,326 Z"
+                                    transform="scale(2) translate(-30, -30)" />
+
+                                <path fill="#ffffff"
+                                    d="M700,420 L738,371 L680,381 L728,332 L670,342 L718,293 L700,345 L682,293 L730,342 L672,332 L720,381 L662,371 Z"
+                                    transform="scale(1.2) translate(100, 50)" />
+
+                                <path fill="#ffffff"
+                                    d="M600,100 L638,51 L580,61 L628,2 L570,12 L618,-37 L600,15 L582,-37 L630,12 L572,2 L620,51 L562,61 Z"
+                                    transform="scale(1.2) translate(250, 50)" />
+
+                                <path fill="#ffffff"
+                                    d="M900,150 L938,101 L880,111 L928,62 L870,72 L918,23 L900,75 L882,23 L930,72 L872,62 L920,111 L862,101 Z"
+                                    transform="scale(1.2) translate(100, 150)" />
+
+                                <path fill="#ffffff"
+                                    d="M500,200 L538,151 L480,161 L528,112 L470,122 L518,73 L500,125 L482,73 L530,122 L472,112 L520,161 L462,151 Z"
+                                    transform="scale(1.2) translate(300, 100)" />
+
+                                <polygon points="850,300 860,320 840,320 850,340 860,320 840,320" fill="#ffffff"
+                                    transform="scale(1.2) translate(100, 100)" />
+
+                            </svg>
+
+                            <span>Australia</span>
+                        </a>
+                        <a href="#germany" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
+                            <svg width="25" height="15" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleGermany" class="flex-shrink-0 rounded shadow-sm">
+                                <title id="flagTitleGermany">Flag of Germany</title>
+
+                                <rect width="500" height="100" fill="#000000" />
+
+                                <rect y="100" width="500" height="100" fill="#ff0000" />
+
+                                <rect y="200" width="500" height="100" fill="#ffcc00" />
+
+                            </svg>
+
+                            <span>Germany</span>
+                        </a>
+
+                    </div>
+                </div>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+                <a href="#assessment" class="nav-link">Free Assessment</a>
+            </div>
+
+            <!-- CTA Buttons & Mobile Menu -->
+            <div class="flex items-center gap-3">
+                <a href="#assessment" class="hidden lg:inline-block px-5 py-2.5 border-2 border-[var(--unipass-logo-color)] text-[var(--unipass-logo-color)] rounded-lg text-sm font-medium btn-secondary">
+                    Free Consultation
+                </a>
+                <a href="#contact" class="hidden lg:inline-block text-white px-5 py-2.5 rounded-lg text-sm font-medium btn-primary">
+                    Contact Us
+                </a>
+
+                <button id="mobile-menu-button" class="lg:hidden p-2 z-50">
+                    <div class="hamburger" id="hamburger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden mobile-menu hidden py-4 border-t border-gray-200">
+            <div class="flex flex-col space-y-1">
+                <a href="#" class="mobile-menu-item text-gray-700 font-medium py-3 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition">Home</a>
+                <a href="#about" class="mobile-menu-item text-gray-700 font-medium py-3 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition">About</a>
+
+                <!-- Mobile Services Dropdown -->
+                <div class="mobile-menu-item">
+                    <button id="mobile-services-toggle" class="w-full text-left text-gray-700 font-medium py-3 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition flex items-center justify-between">
+                        <span>Services</span>
+                        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
-                </div>
-            </div>
-            
-            <!-- Mobile Menu -->
-            <div id="mobile-menu" class="md:hidden mobile-menu hidden py-4 border-t border-gray-200">
-                <div class="flex flex-col space-y-3">
-                    <a href="#" class="text-gray-700 font-medium py-2 hover:text-blue-600 transition">Home</a>
-                    <a href="#about" class="text-gray-700 font-medium py-2 hover:text-blue-600 transition">About</a>
-                    <a href="#services" class="text-gray-700 font-medium py-2 hover:text-blue-600 transition">Services</a>
-                    <a href="#countries" class="text-gray-700 font-medium py-2 hover:text-blue-600 transition">Countries</a>
-                    <a href="#testimonials" class="text-gray-700 font-medium py-2 hover:text-blue-600 transition">Testimonials</a>
-                    <a href="#assessment" class="text-gray-700 font-medium py-2 hover:text-blue-600 transition">Free Assessment</a>
-                    
-                    <div class="pt-4 mt-2 border-t border-gray-200 flex gap-3">
-                        <a href="#assessment" class="flex-1 text-center px-4 py-2 border border-blue-600 text-blue-600 rounded font-medium hover:bg-blue-50 transition">
-                            Free Assessment
+                    <div id="mobile-services-content" class="mobile-dropdown-content pl-4">
+                        <a href="#visa" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                            Student Visa
                         </a>
-                        <a href="#contact" class="flex-1 text-center px-4 py-2 bg-blue-600 text-white rounded font-medium hover:bg-blue-700 transition">
-                            Contact Us
+                        <!-- <a href="#immigration" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                             Immigration Services
+                        </a>
+                        <a href="#work-permit" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                             Work Permit
+                        </a>
+                        <a href="#study-abroad" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                             Study Abroad
+                        </a> -->
+                    </div>
+                </div>
+
+                <!-- Mobile Destination Dropdown -->
+                <div class="mobile-menu-item">
+                    <button id="mobile-destination-toggle" class="w-full text-left text-gray-700 font-medium py-3 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition flex items-center justify-between">
+                        <span>Destination</span>
+                        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="mobile-destination-content" class="mobile-dropdown-content pl-4">
+                        <a href="#canada" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                            Canada
+                        </a>
+                        <a href="#usa" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                            USA
+                        </a>
+                        <a href="#uk" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                            UK
+                        </a>
+                        <a href="#australia" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                            Australia
+                        </a>
+                        <a href="#germany" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                            Germany
+                        </a>
+                        <a href="#new-zealand" class="block text-gray-600 py-2.5 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition text-sm">
+                            New Zealand
                         </a>
                     </div>
+                </div>
+                <a href="#testimonials" class="mobile-menu-item text-gray-700 font-medium py-3 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition">Testimonials</a>
+                <a href="#assessment" class="mobile-menu-item text-gray-700 font-medium py-3 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition">Free
+                    Assessment</a>
+
+                <div class="mobile-menu-item pt-4 mt-2 border-t border-gray-200 flex flex-col gap-3">
+                    <a href="#assessment" class="text-center px-5 py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-50 transition">
+                        Free Consultation
+                    </a>
+                    <a href="#contact" class="text-center px-5 py-3 btn-primary text-white rounded-lg font-medium">
+                        Contact Us
+                    </a>
                 </div>
             </div>
         </div>
@@ -129,43 +560,129 @@
 </section>
 
 <!-- Spacer to push content down -->
-<div class="h-16"></div>
+<div class="h-20"></div>
 
 <script>
-    // Mobile menu toggle
+    // Mobile menu toggle - Fixed version
     const mobileMenuButton = document.getElementById('mobile-menu-button');
     const mobileMenu = document.getElementById('mobile-menu');
-    
-    if (mobileMenuButton && mobileMenu) {
-        mobileMenuButton.addEventListener('click', (e) => {
+    const hamburger = document.getElementById('hamburger-icon');
+
+    console.log('Mobile menu button:', mobileMenuButton); // Debug
+    console.log('Mobile menu:', mobileMenu); // Debug
+
+    if (mobileMenuButton && mobileMenu && hamburger) {
+        mobileMenuButton.addEventListener('click', function(e) {
+            e.preventDefault();
             e.stopPropagation();
+            console.log('Button clicked!'); // Debug
+
             mobileMenu.classList.toggle('hidden');
+            hamburger.classList.toggle('active');
+
+            console.log('Menu hidden?', mobileMenu.classList.contains('hidden')); // Debug
         });
-        
+
         // Close mobile menu when clicking a link
         const mobileLinks = mobileMenu.querySelectorAll('a');
         mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
+            link.addEventListener('click', function() {
                 mobileMenu.classList.add('hidden');
+                hamburger.classList.remove('active');
             });
         });
-        
+
         // Close menu when clicking outside
-        document.addEventListener('click', (event) => {
-            if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+        document.addEventListener('click', function(event) {
+            const isClickInsideMenu = mobileMenu.contains(event.target);
+            const isClickOnButton = mobileMenuButton.contains(event.target);
+
+            if (!isClickInsideMenu && !isClickOnButton) {
                 mobileMenu.classList.add('hidden');
+                hamburger.classList.remove('active');
+            }
+        });
+    } else {
+        console.error('Mobile menu elements not found!'); // Debug
+    }
+
+    // Mobile services dropdown
+    const servicesToggle = document.getElementById('mobile-services-toggle');
+    const servicesContent = document.getElementById('mobile-services-content');
+
+    if (servicesToggle && servicesContent) {
+        const servicesArrow = servicesToggle.querySelector('svg');
+
+        servicesToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            servicesContent.classList.toggle('active');
+            if (servicesArrow) {
+                servicesArrow.style.transform = servicesContent.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
             }
         });
     }
-    
+
     // Navbar scroll effect
     const navbar = document.getElementById('navbar');
-    
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 10) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
+
+    if (navbar) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href !== '#' && href !== '') {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
     });
+</script>
+
+
+
+
+
+
+
+
+
+
+<!-- JavaScript for Mobile Destination Dropdown -->
+<script>
+    // Mobile destination dropdown
+    const destinationToggle = document.getElementById('mobile-destination-toggle');
+    const destinationContent = document.getElementById('mobile-destination-content');
+
+    if (destinationToggle && destinationContent) {
+        const destinationArrow = destinationToggle.querySelector('svg');
+
+        destinationToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            destinationContent.classList.toggle('active');
+            if (destinationArrow) {
+                destinationArrow.style.transform = destinationContent.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+        });
+    }
 </script>

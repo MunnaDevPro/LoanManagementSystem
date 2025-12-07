@@ -1,41 +1,161 @@
-{% load static  %}
-<section class="bg-gray-50 py-10 px-4 sm:px-6 lg:px-8 rounded-2xl">
-    <div class="max-w-7xl mx-auto">
-        <div class="lg:grid lg:grid-cols-2 lg:gap-12 xl:gap-20">
+{% load static %}
+<style>
+    /* Animated Background Styles */
+    
+    .animated-bg {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .animated-bg::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 50%, #f5f8ff 100%);
+        z-index: 0;
+    }
+    /* Floating Icons Animation */
+    
+    .bg-icon {
+        position: absolute;
+        opacity: 0.08;
+        animation: float 20s infinite ease-in-out;
+    }
+    
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        25% {
+            transform: translateY(-30px) rotate(5deg);
+        }
+        50% {
+            transform: translateY(-50px) rotate(-5deg);
+        }
+        75% {
+            transform: translateY(-30px) rotate(3deg);
+        }
+    }
+    /* Different animation delays and positions */
+    
+    .bg-icon:nth-child(1) {
+        animation-delay: 0s;
+    }
+    
+    .bg-icon:nth-child(2) {
+        animation-delay: 3s;
+    }
+    
+    .bg-icon:nth-child(3) {
+        animation-delay: 6s;
+    }
+    
+    .bg-icon:nth-child(4) {
+        animation-delay: 9s;
+    }
+    
+    .bg-icon:nth-child(5) {
+        animation-delay: 12s;
+    }
+    /* Gradient Orbs */
+    
+    .gradient-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.3;
+        animation: pulse 8s infinite ease-in-out;
+    }
+    
+    @keyframes pulse {
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 0.3;
+        }
+        50% {
+            transform: scale(1.2);
+            opacity: 0.5;
+        }
+    }
+    /* Ensure content is above background */
+    
+    .content-wrapper {
+        position: relative;
+        z-index: 1;
+    }
+</style>
 
-            <div class="flex flex-col justify-center py-6">
-                <p data-aos="zoom-out-right" data-aos-duration="400"
-                    class="text-sm font-semibold uppercase tracking-wider text-[var(--unipass-logo-color)] mb-2">
-                    YOUR GLOBAL EDUCATION PARTNER
-                </p>
-                <h1 data-aos="zoom-out-right" data-aos-duration="500"
-                    class="text-2xl sm:text-2xl lg:text-4xl font-semibold tracking-tight text-gray-900 mb-2 font-poppins">
-                    Start Your Academic Journey with UniPass
-                </h1>
-                <p data-aos="zoom-out-right" data-aos-duration="600" class="mt-3 text-lg text-gray-600 mb-6 max-w-xl">
-                    UniPass is dedicated to simplifying and accelerating your journey to study abroad. Access top
-                    universities and
-                    programs worldwide through a single, seamless platform.
-                </p>
+<section class=" bg-gray-50 py-10 px-4 sm:px-6 lg:px-8 rounded-2xl">
 
-                <ul data-aos="zoom-out-right" data-aos-duration="700" class="space-y-2 mb-4">
-                    <li class="flex items-start">
-                        <div class="flex-shrink-0 mr-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="29" viewBox="0 0 28 29"
-                                fill="none">
+    <!-- Gradient Orbs -->
+    <div class="gradient-orb w-96 h-96 bg-blue-400 top-10 -left-20" style="animation-delay: 0s;"></div>
+    <div class="gradient-orb w-80 h-80 bg-purple-300 bottom-20 -right-20" style="animation-delay: 4s;"></div>
+    <div class="gradient-orb w-72 h-72 bg-indigo-300 top-1/2 left-1/3" style="animation-delay: 2s;"></div>
+
+    <!-- Floating Educational Icons -->
+    <!-- Graduation Cap -->
+    <svg class="bg-icon w-32 h-32 text-blue-500" style="top: 10%; left: 5%;" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+        <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+    </svg>
+
+    <!-- Book -->
+    <svg class="bg-icon w-28 h-28 text-indigo-400" style="top: 60%; left: 10%;" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+    </svg>
+
+    <!-- Globe -->
+    <svg class="bg-icon w-36 h-36 text-purple-400" style="top: 20%; right: 8%;" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+    </svg>
+
+    <!-- Certificate/Award -->
+    <svg class="bg-icon w-30 h-30 text-blue-400" style="top: 70%; right: 15%;" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/>
+    </svg>
+
+    <!-- Lightbulb (Knowledge) -->
+    <svg class="bg-icon w-24 h-24 text-yellow-400" style="top: 40%; right: 5%;" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/>
+    </svg>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper max-w-7xl mx-auto">
+        <div class="max-w-7xl mx-auto">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 xl:gap-20">
+
+                <div class="flex flex-col justify-center py-6">
+                    <p data-aos="zoom-out-right" data-aos-duration="400" class="text-sm font-semibold uppercase tracking-wider text-[var(--unipass-logo-color)] mb-2">
+                        YOUR GLOBAL EDUCATION PARTNER
+                    </p>
+                    <h1 data-aos="zoom-out-right" data-aos-duration="500" class="text-2xl sm:text-2xl lg:text-4xl font-semibold tracking-tight text-gray-900 mb-2 font-poppins">
+                        Start Your Academic Journey with UniPass
+                    </h1>
+                    <p data-aos="zoom-out-right" data-aos-duration="600" class="mt-3 text-lg text-gray-600 mb-6 max-w-xl">
+                        UniPass is dedicated to simplifying and accelerating your journey to study abroad. Access top universities and programs worldwide through a single, seamless platform.
+                    </p>
+
+                    <ul data-aos="zoom-out-right" data-aos-duration="700" class="space-y-2 mb-4">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mr-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="29" viewBox="0 0 28 29" fill="none">
                                 <path fill-rule="evenodd" clip-rule="evenodd"
                                     d="M3.98616 5.90318C4.96849 5.64118 6.72203 5.26685 8.75004 5.26685C10.446 5.26685 11.9377 5.79988 12.979 6.30621C13.3825 6.50241 13.727 6.69887 14 6.86762C14.2731 6.69887 14.6176 6.50241 15.0211 6.30621C16.0623 5.79988 17.5541 5.26685 19.25 5.26685C21.278 5.26685 23.0316 5.64118 24.0139 5.90318C25.0429 6.1776 25.6667 7.11138 25.6667 8.08858V20.087C25.6667 21.627 24.2265 22.7019 22.7874 22.4011C21.696 22.1729 20.2889 21.9342 19.25 21.9342C18.492 21.9342 17.387 22.3255 16.3443 22.8209C15.8505 23.0555 15.4157 23.2912 15.1043 23.4684C14.9491 23.5568 14.8259 23.6298 14.7427 23.68C14.7011 23.705 14.6697 23.7243 14.6494 23.7369L14.6274 23.7505L14.623 23.7533C14.2425 23.9934 13.7577 23.9935 13.3773 23.7534L13.3727 23.7505L13.3507 23.7369C13.3304 23.7243 13.2989 23.705 13.2574 23.68C13.1742 23.6298 13.051 23.5568 12.8958 23.4684C12.5844 23.2912 12.1495 23.0555 11.6558 22.8209C10.6131 22.3255 9.50804 21.9342 8.75004 21.9342C7.71121 21.9342 6.30404 22.1729 5.21265 22.4011C3.77363 22.7019 2.33337 21.627 2.33337 20.087V8.08858C2.33337 7.11138 2.95721 6.1776 3.98616 5.90318ZM15.1667 20.7982C15.2246 20.77 15.2833 20.7417 15.3429 20.7134C16.4043 20.2091 17.9242 19.6008 19.25 19.6008C20.5474 19.6008 22.1564 19.8854 23.2649 20.1171C23.276 20.1194 23.2845 20.1189 23.2926 20.1169C23.3021 20.1145 23.3123 20.1097 23.321 20.1028C23.3291 20.0964 23.3333 20.0896 23.3333 20.0896L23.3334 20.087V8.1368C22.4564 7.90802 20.9553 7.60018 19.25 7.60018C18.0293 7.60018 16.8961 7.98904 16.0415 8.4046C15.6864 8.57728 15.3895 8.74965 15.1667 8.88993L15.1667 20.7982Z"
                                     fill="#1E6DEB"></path>
                             </svg>
-                        </div>
-                        <p class="text-lg text-gray-700 font-inter">
-                            Direct application to thousands of top global universities.
-                        </p>
-                    </li>
-                    <li class="flex items-start">
-                        <div class="flex-shrink-0 mr-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="29" viewBox="0 0 28 29"
-                                fill="none">
+                            </div>
+                            <p class="text-lg text-gray-700 font-inter">
+                                Direct application to thousands of top global universities.
+                            </p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mr-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="29" viewBox="0 0 28 29" fill="none">
                                 <path fill-rule="evenodd" clip-rule="evenodd"
                                     d="M3.5 5.26644C3.5 3.97778 4.54467 2.93311 5.83333 2.93311H22.1667C23.4553 2.93311 24.5 3.97777 24.5 5.26644V23.9331C24.5 25.2218 23.4553 26.2664 22.1667 26.2664H5.83333C4.54467 26.2664 3.5 25.2218 3.5 23.9331V5.26644ZM22.1667 5.26644L5.83333 5.26644V23.9331H22.1667V5.26644Z"
                                     fill="#1E6DEB"></path>
@@ -46,15 +166,14 @@
                                     d="M8.16667 20.4331C8.16667 19.7888 8.689 19.2664 9.33333 19.2664H18.6667C19.311 19.2664 19.8333 19.7888 19.8333 20.4331C19.8333 21.0774 19.311 21.5998 18.6667 21.5998H9.33333C8.689 21.5998 8.16667 21.0774 8.16667 20.4331Z"
                                     fill="#1E6DEB"></path>
                             </svg>
-                        </div>
-                        <p class="text-lg text-gray-700 font-inter">
-                            Simplified, unified application system for multiple university submissions.
-                        </p>
-                    </li>
-                    <li class="flex items-start">
-                        <div class="flex-shrink-0 mr-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="29" viewBox="0 0 28 29"
-                                fill="none">
+                            </div>
+                            <p class="text-lg text-gray-700 font-inter">
+                                Simplified, unified application system for multiple university submissions.
+                            </p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mr-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="29" viewBox="0 0 28 29" fill="none">
                                 <path
                                     d="M11.6667 6.43327C11.6667 5.78894 12.1891 5.2666 12.8334 5.2666H15.1667C15.8111 5.2666 16.3334 5.78894 16.3334 6.43327V22.7666C16.3334 23.4109 15.8111 23.9333 15.1667 23.9333H12.8334C12.1891 23.9333 11.6667 23.4109 11.6667 22.7666V6.43327Z"
                                     fill="#1E6DEB"></path>
@@ -65,16 +184,15 @@
                                     d="M19.8334 11.0999C19.1891 11.0999 18.6667 11.6223 18.6667 12.2666V22.7666C18.6667 23.4109 19.1891 23.9333 19.8334 23.9333H22.1667C22.8111 23.9333 23.3334 23.4109 23.3334 22.7666V12.2666C23.3334 11.6223 22.8111 11.0999 22.1667 11.0999H19.8334Z"
                                     fill="#1E6DEB"></path>
                             </svg>
-                        </div>
-                        <p class="text-lg text-gray-700 font-inter">
-                            Expert guidance and visa support to ensure a smooth transition abroad.
-                        </p>
-                    </li>
-                </ul>
+                            </div>
+                            <p class="text-lg text-gray-700 font-inter">
+                                Expert guidance and visa support to ensure a smooth transition abroad.
+                            </p>
+                        </li>
+                    </ul>
 
-                <div class="">
-                    <a href="#"
-                        class="group bg-[var(--unipass-logo-color)] text-white inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-lg ">
+                    <div class="">
+                        <a href="#" class="group bg-[var(--unipass-logo-color)] text-white inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-lg ">
 
                         Explore
                         <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none"
@@ -90,53 +208,44 @@
 
                     </a>
 
+                    </div>
                 </div>
-            </div>
 
-            <div class="mt-6 lg:mt-0 relative block lg:min-h-[320px] lg:pt-5 lg:block">
+                <div class="mt-6 lg:mt-0 relative block lg:min-h-[320px] lg:pt-5 lg:block">
 
-                <div class="relative z-10 w-full h-full flex flex-col items-center lg:items-end">
+                    <div class="relative z-10 w-full h-full flex flex-col items-center lg:items-end">
 
-                    <div data-aos="zoom-out-left" data-aos-duration="600"
-                        class="flex flex-col space-y-4 lg:flex-row lg:space-x-6 w-full lg:h-[300px] mb-4">
+                        <div data-aos="zoom-out-left" data-aos-duration="600" class="flex flex-col space-y-4 lg:flex-row lg:space-x-6 w-full lg:h-[300px] mb-4">
 
-                        <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-gray-300">
-                            <img src="{% static 'image/book_holding.png' %}"
-                                alt="Smiling international student holding books"
-                                class="w-full h-64 sm:h-80 object-cover lg:h-[350px]">
-                        </div>
+                            <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-gray-300">
+                                <img src="{% static 'image/book_holding.png' %}" alt="Smiling international student holding books" class="w-full h-64 sm:h-80 object-cover lg:h-[350px]">
+                            </div>
 
-                        <div
-                            class=" sm:mb-3 bg-blue-500 rounded-2xl shadow-sm text-center flex flex-col items-center justify-center lg:h-[255px] w-full lg:w-48 flex-shrink-0">
-                            <div class="sm:mb-4">
-                                <svg class="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                    stroke-width="2">
+                            <div class=" sm:mb-3 bg-blue-500 rounded-2xl shadow-sm text-center flex flex-col items-center justify-center lg:h-[255px] w-full lg:w-48 flex-shrink-0">
+                                <div class="sm:mb-4">
+                                    <svg class="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.253" />
                                 </svg>
+                                </div>
+                                <p class="text-5xl font-extrabold text-white">95%</p>
+                                <p class="text-lg text-blue-100">Acceptance Rate</p>
                             </div>
-                            <p class="text-5xl font-extrabold text-white">95%</p>
-                            <p class="text-lg text-blue-100">Acceptance Rate</p>
+                        </div>
+
+                        <div class="flex flex-col space-y-1 -mt-3 lg:flex-row lg:space-x-4 w-full lg:h-[220px]">
+
+                            <div data-aos="zoom-out-left" data-aos-duration="700" class="rounded-2xl shadow-md text-center flex flex-col items-end justify-end h-48 w-full lg:w-60 flex-shrink-0">
+                                <img src="{% static 'image/Scholarship-Image-3.webp' %}" alt="Smiling international student holding books " class="w-full h-full rounded-2xl object-cover">
+                            </div>
+
+                            <div data-aos="zoom-out-left" data-aos-duration="600" class="relative w-full overflow-hidden rounded-2xl shadow-md h-48">
+                                <img src="{% static 'image/book_holding2.png' %}" alt="Two students looking at a tablet and smiling" class="w-full h-full object-cover">
+                            </div>
                         </div>
                     </div>
 
-                    <div class="flex flex-col space-y-1 -mt-3 lg:flex-row lg:space-x-4 w-full lg:h-[220px]">
-
-                        <div data-aos="zoom-out-left" data-aos-duration="700"
-                            class="rounded-2xl shadow-md text-center flex flex-col items-end justify-end h-48 w-full lg:w-60 flex-shrink-0">
-                            <img src="{% static 'image/Scholarship-Image-3.webp' %}"
-                                alt="Smiling international student holding books "
-                                class="w-full h-full rounded-2xl object-cover">
-                        </div>
-
-                        <div data-aos="zoom-out-left" data-aos-duration="600"
-                            class="relative w-full overflow-hidden rounded-2xl shadow-md h-48">
-                            <img src="{% static 'image/book_holding2.png' %}"
-                                alt="Two students looking at a tablet and smiling" class="w-full h-full object-cover">
-                        </div>
-                    </div>
                 </div>
-
             </div>
         </div>
     </div>

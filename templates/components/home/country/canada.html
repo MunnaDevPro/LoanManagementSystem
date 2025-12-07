@@ -1,0 +1,237 @@
+<style>
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+    
+    @keyframes gradient {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+    
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes fadeScale {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    /* .animated-bg {
+        background: linear-gradient(-45deg, #e6f0ff, #c3daff, #a4afdf, #94a3b8);
+        background-size: 400% 400%;
+        animation: gradient 20s ease infinite;
+    }
+     */
+    
+    .float-animation {
+        animation: float 8s ease-in-out infinite;
+    }
+    
+    .slide-in {
+        animation: slideInLeft 0.8s ease-out;
+    }
+    /* Smooth image transition with scale */
+    
+    .image-transition {
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .image-container {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .image-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(59, 130, 246, 0.1), rgba(147, 51, 234, 0.1));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 1;
+        pointer-events: none;
+    }
+    
+    .image-container:hover::before {
+        opacity: 1;
+    }
+    /* Decorative floating shapes */
+</style>
+
+
+<section class="animated-bg bg-gray-50 py-6 md:py-6 px-4 md:px-6 lg:px-8 relative overflow-hidden rounded-xl">
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 ">
+            <!-- Left Content -->
+            <div class="space-y-2 md:space-y-2">
+                <h1 class="text-4xl md:text-4xl lg:text-4xl font-bold font-poppins mb-4 pt-3">
+                    <span class="text-[var(--unipass-logo-color)]">Your Journey</span> to Study
+                    <span class="text-[var(--unipass-logo-color)]">in Canada</span> Starts Here
+                </h1>
+
+                <p class="text-gray-500 text-base md:text-md line-clamp-4 leading-0 font-inter">
+                    Canada might be your top study abroad choice for so many reasons: academic excellence, affordable tuition, reliable post-study work options, pro-immigration policies—and much more. Learn all about Canada, and how to begin your study journey there, with
+                    the information on this page.
+                </p>
+
+                <div class="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 gap-3 lg:gap-6 lg:pt-6">
+                    <div class="flex flex-col items-center p-3 sm:p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300 border border-gray-200 transform hover:scale-[1.02] animate-pop-in" style="animation-delay: 0.1s;">
+                        <div class="mb-2 text-canada-red bg-blue-100 p-2 rounded-full">
+                            <i class="fas fa-graduation-cap text-lg sm:text-xl text-blue-600"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-xs mb-0.5 uppercase tracking-wider text-center">
+                            WORLD-CLASS EDUCATION</h3>
+                        <p class="text-gray-500 text-xs text-center">Top-ranked universities globally</p>
+                    </div>
+                    <div class="flex flex-col items-center p-3 sm:p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300 border border-gray-200 transform hover:scale-[1.02] animate-pop-in" style="animation-delay: 0.2s;">
+                        <div class="mb-2 text-canada-red bg-blue-100 p-2 rounded-full">
+                            <i class="fas fa-dollar-sign text-lg sm:text-xl text-blue-600"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-xs mb-0.5 uppercase tracking-wider text-center">
+                            AFFORDABLE TUITION</h3>
+                        <p class="text-gray-500 text-xs text-center">Cost-effective study options</p>
+                    </div>
+                    <div class="flex flex-col items-center p-3 sm:p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300 border border-gray-200 transform hover:scale-[1.02] animate-pop-in" style="animation-delay: 0.3s;">
+                        <div class="mb-2 text-canada-red bg-blue-100 p-2 rounded-full">
+                            <i class="fas fa-passport text-lg sm:text-xl text-blue-600"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-xs mb-0.5 uppercase tracking-wider text-center">
+                            PR PATHWAYS</h3>
+                        <p class="text-gray-500 text-xs text-center">Immigration-friendly policies</p>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- Right Image Grid with Animation -->
+            <div class="relative h-[300px] md:h-[400px] lg:h-[450px] float-animation lg:mt-5">
+                <div class="grid grid-cols-2 gap-4 h-[90%]">
+                    <!-- Large Image (Top Left) -->
+                    <div class="col-span-2 row-span-2 relative overflow-hidden rounded-2xl shadow-2xl image-container">
+                        <img id="img-0" src="https://images.unsplash.com/photo-1517935706615-2717063c2225?w=800&h=600&fit=crop" alt="Student with CN Tower" class="w-full h-full object-cover image-transition hover:scale-110" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    </div>
+
+                    <!-- Small Image (Top Right) -->
+                    <div class="relative overflow-hidden rounded-2xl shadow-2xl image-container">
+                        <img id="img-1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf10fTUE5-Fn50V-qC7u8tdgEfNAxOygkjKg&s" alt="Student studying" class="w-full h-full object-cover image-transition hover:scale-110" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    </div>
+
+                    <!-- Small Image (Bottom Right) -->
+                    <div class="relative overflow-hidden rounded-2xl shadow-2xl image-container">
+                        <img id="img-2" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=400&h=300&fit=crop" alt="Canadian flag" class="w-full h-full object-cover image-transition hover:scale-110" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- Image indicator dots -->
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2">
+                    <div class="dot w-2 h-2 rounded-full bg-blue-600 transition-all duration-300"></div>
+                    <div class="dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+                    <div class="dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Image rotation data for Canada
+    const canadaImages = [
+        [
+            'https://images.unsplash.com/photo-1517935706615-2717063c2225?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=300&fit=crop',
+            'https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=400&h=300&fit=crop'
+        ],
+        [
+            'https://images.unsplash.com/photo-1519659528534-7fd733a832a0?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=400&h=300&fit=crop',
+            'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&h=300&fit=crop'
+        ],
+        [
+            'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&h=600&fit=crop',
+            'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=300&fit=crop',
+            'https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=400&h=300&fit=crop'
+        ]
+    ];
+
+    let currentSet = 0;
+    const dots = document.querySelectorAll('.dot');
+
+    function updateDots() {
+        dots.forEach((dot, index) => {
+            if (index === currentSet) {
+                dot.classList.remove('bg-gray-300', 'w-2');
+                dot.classList.add('bg-blue-600', 'w-8');
+            } else {
+                dot.classList.remove('bg-blue-600', 'w-8');
+                dot.classList.add('bg-gray-300', 'w-2');
+            }
+        });
+    }
+
+    function rotateImages() {
+        const nextSet = (currentSet + 1) % canadaImages.length;
+
+        // Create smooth transition for each image
+        canadaImages[currentSet].forEach((_, index) => {
+            const img = document.getElementById(`img-${index}`);
+
+            // Scale down and fade out
+            img.style.transform = 'scale(0.95)';
+            img.style.opacity = '0';
+
+            setTimeout(() => {
+                // Change image source
+                img.src = canadaImages[nextSet][index];
+
+                // Scale up and fade in
+                setTimeout(() => {
+                    img.style.transform = 'scale(1)';
+                    img.style.opacity = '1';
+                }, 50);
+            }, 400);
+        });
+
+        currentSet = nextSet;
+        updateDots();
+    }
+
+    // Initialize dots
+    updateDots();
+
+    // Rotate images every 4 seconds
+    setInterval(rotateImages, 4000);
+</script>
