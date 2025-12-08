@@ -14,3 +14,6 @@ def success_page(request):
 
 def free_assessment(request):
     return render(request, "components/home/free_assessment/free_assessment.html")
+
+def contact(request):
+    return render(request, "components/home/contact/contact.html")

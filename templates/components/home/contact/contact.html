@@ -1,0 +1,135 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<div class="container mx-auto px-4 py-5">
+    <section class="bg-gray-50 rounded-2xl">
+        <div class=" mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Header -->
+            <div class="text-center mb-12 pt-8">
+                <h2 class="text-3xl font-bold text-gray-600 sm:text-4xl mb-3">
+                    Contact & Support
+                </h2>
+                <p class="text-base text-gray-600 max-w-3xl mx-auto">
+                    Interested in becoming a partner, or learning more about study abroad? We're here to help. Our expert support team can help answer all of your questions.
+                </p>
+            </div>
+
+            <!-- Contact Cards -->
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-16">
+
+                <!-- Email Card -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 text-center border border-gray-200 hover:border-blue-500">
+                    <svg class="w-12 h-12 text-blue-500 mx-auto mb-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Email Support</h3>
+                    <a href="mailto:unipass@gmail.com" class="text-base font-semibold text-blue-500 hover:text-blue-600 transition block mb-2">
+                        unipass@gmail.com
+                    </a>
+                    <p class="text-sm text-gray-500">Please email us with your inquiries</p>
+                </div>
+
+                <!-- Live Chat Card -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 text-center border border-gray-200 hover:border-blue-500">
+                    <svg class="w-12 h-12 text-blue-500 mx-auto mb-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+                    </svg>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Live Chat</h3>
+                    <p class="text-sm text-gray-600 mb-1">(for registered users only)</p>
+                    <p class="text-sm text-gray-500">Available 24/7</p>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 text-center border border-gray-200 hover:border-blue-500">
+                    <svg class="w-12 h-12 text-blue-500 mx-auto mb-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Phone</h3>
+                    <a href="tel:01886858272" class="text-base font-semibold text-blue-500 hover:text-blue-600 transition block mb-2">
+                        01886-858272
+                    </a>
+                    <p class="text-sm text-gray-500">Call us with your inquiries</p>
+                </div>
+
+                <!-- Location Card -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 text-center border border-gray-200 hover:border-blue-500">
+                    <svg class="w-12 h-12 text-blue-500 mx-auto mb-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Dhaka Office</h3>
+                    <p class="text-sm text-gray-600">
+                        Good Luck Center, 151/7 (5th Floor)<br/> Panthapath Signal, Green Rd<br/> Dhaka, Bangladesh
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- join our community
+            <div class="bg-blue-600 text-white py-12 px-6 sm:px-10 lg:px-20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-full h-full bg-gradient-to-l from-blue-700/80 to-blue-900/0 z-0 hidden lg:block"></div>
+
+                <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center relative z-10">
+
+                    <div class="lg:w-3/5 xl:w-2/3 space-y-8 pr-0 lg:pr-12">
+                        <h1 class="text-4xl sm:text-5xl font-bold mb-4">
+                            Join Our Community
+                        </h1>
+
+                        <p class="text-lg sm:text-xl leading-relaxed">
+                            If you are an existing customer and have a question, please contact your **Account Representative** for assistance. Existing customers can also use **24/7 Live Chat** and **WhatsApp text support**. Please log in to your **ApplyBoard account** for details.
+                        </p>
+
+                        <p class="text-lg sm:text-xl leading-relaxed">
+                            For questions about a student application, please leave a message in the **Notes section** of the application, and our **Customer Experience Team** will be in touch.
+                        </p>
+
+                        <div class="pt-4">
+                            <p class="text-xl font-semibold mb-4">
+                                Follow us on your preferred platforms!
+                            </p>
+                            <div class="flex space-x-6 text-3xl">
+                                <a href="#" aria-label="Follow us on LinkedIn" class="hover:text-blue-400 transition">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" aria-label="Follow us on YouTube" class="hover:text-red-500 transition">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                                <a href="#" aria-label="Follow us on Instagram" class="hover:text-pink-500 transition">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" aria-label="Follow us on TikTok" class="hover:text-black transition">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                                <a href="#" aria-label="Follow us on Facebook" class="hover:text-blue-600 transition">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-2/5 xl:w-1/3 mt-10 lg:mt-0 flex justify-center lg:justify-end">
+                        <div class="w-full max-w-sm lg:max-w-full">
+                        </div>
+                    </div>
+
+                </div>
+            </div> -->
+
+
+            <!-- Map Section -->
+            <div class="pb-10">
+                <h3 class="text-2xl font-bold text-gray-600 mb-4"><i class="fa-solid fa-location-dot text-gray-600"></i>Our Office Location</h3>
+                <div class="rounded-2xl overflow-hidden shadow-md border border-gray-200">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3651.9078959159383!2d90.3842342239891!3d23.7506636387688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sGood%20luck%20center%2C%20151%2F7%20(5th%20Floor%20Panthapath%20Signal%2C%20Green%20Rd%2C%20Dhaka%2C%20Bangladesh!5e0!3m2!1sen!2sbd!4v1765191625167!5m2!1sen!2sbd"
+                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+{% endblock content %}

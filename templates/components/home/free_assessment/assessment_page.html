@@ -13,9 +13,9 @@
         z-index: 10;
     }
 </style>
-<section class="min-h-screen">
+<section class="min-h-screen " data-aos="zoom-in" data-aos-duration="500">
     <!-- Hero Section -->
-    <div class="header-with-curve relative bg-gray-500 px-5 py-16 h-[300px]">
+    <div class="header-with-curve relative bg-gray-500 px-5 py-16 h-[370px] rounded-2xl">
         <!-- Decorative circles -->
         <div class="absolute -top-1/2 -left-10 w-[500px] h-[500px] bg-white/5 rounded-full"></div>
         <div class="absolute -bottom-[30%] -right-5 w-96 h-96 bg-white/[0.03] rounded-full"></div>
@@ -27,14 +27,14 @@
                 </div>
             </div>
             <div class="text-center md:text-left">
-                <h1 class="text-white text-2xl md:text-4xl font-bold tracking-wide mb-2">UIPASS IMMIGRATION</h1>
-                <p class="text-white/90 text-sm md:text-base">Dhaka, Bangladesh | info@uipass.com | uipass.com | +880 1XXX-XXXXXX</p>
+                <h1 class="text-white text-2xl md:text-4xl font-bold tracking-wide mb-2">Unipass Immigration</h1>
+                <p class="text-white/90 text-sm md:text-base">Dhaka, Bangladesh | contact.unipass@gmail.com | +01886-858272</p>
             </div>
         </div>
     </div>
 
     <!-- Form Section -->
-    <div class="max-w-4xl lg:max-w-5xl mx-auto px-5 -mt-16 mb-16 relative z-20">
+    <div class="max-w-4xl lg:max-w-5xl mx-auto px-5 -mt-32 mb-16 relative z-20">
         <div class="bg-white rounded-xl shadow-sm p-8 md:p-12 lg:p-14 border border-gray-200">
             <div id="successMessage" class="hidden bg-green-600 text-white px-5 py-4 rounded-lg mb-6 text-center font-medium">
                 Your assessment form has been submitted successfully! We will contact you soon.
@@ -50,12 +50,10 @@
                     <label class="block mb-2 text-gray-800 font-medium text-sm">Name <span class="text-red-500 ml-1">*</span></label>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                            <input type="text" name="provider_first_name" placeholder="Your First Name" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
-                            <div class="text-xs text-gray-500 mt-1.5">First Name</div>
+                            <input type="text" name="provider_first_name" placeholder="Your First Name" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
                         </div>
                         <div>
-                            <input type="text" name="provider_last_name" placeholder="Your Last Name" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
-                            <div class="text-xs text-gray-500 mt-1.5">Last Name</div>
+                            <input type="text" name="provider_last_name" placeholder="Your Last Name" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
                         </div>
                     </div>
                 </div>
@@ -63,25 +61,24 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Title <span class="text-red-500 ml-1">*</span></label>
-                        <input type="text" name="provider_title" placeholder="Enter Your Designation" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
+                        <input type="text" name="provider_title" placeholder="Enter Your Designation" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
                     </div>
 
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Email <span class="text-red-500 ml-1">*</span></label>
-                        <input type="email" name="provider_email" placeholder="Enter your email" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
-                        <div class="text-xs text-gray-500 mt-1.5">Email Address</div>
+                        <input type="email" name="provider_email" placeholder="Enter your email" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Phone number <span class="text-red-500 ml-1">*</span></label>
-                        <input type="tel" name="provider_phone" placeholder="(000) 000-000" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
+                        <input type="tel" name="provider_phone" placeholder="(000) 000-000" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
                     </div>
 
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Age <span class="text-red-500 ml-1">*</span></label>
-                        <input type="email" name="provider_email" placeholder="Enter your age" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
+                        <input type="email" name="provider_email" placeholder="Enter your age" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
                     </div>
                 </div>
 
@@ -89,29 +86,14 @@
 
                 <h2 class="text-2xl text-slate-800 mt-9 mb-6 pb-3 border-b-2 border-gray-200 font-semibold">II. Education Information</h2>
 
-                <div class="mb-6">
-                    <label class="block mb-2 text-gray-800 font-medium text-sm">Name <span class="text-red-500 ml-1">*</span></label>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div>
-                            <input type="text" name="student_first_name" placeholder="Type a placeholder" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
-                            <div class="text-xs text-gray-500 mt-1.5">First Name</div>
-                        </div>
-                        <div>
-                            <input type="text" name="student_last_name" placeholder="Type a placeholder" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
-                            <div class="text-xs text-gray-500 mt-1.5">Last Name</div>
-                        </div>
-                    </div>
-                </div>
+
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-                    <div>
-                        <label class="block mb-2 text-gray-800 font-medium text-sm">Date of Birth <span class="text-red-500 ml-1">*</span></label>
-                        <input type="date" name="student_dob" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
-                    </div>
+
 
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Education Level <span class="text-red-500 ml-1">*</span></label>
-                        <select name="education_level" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 bg-white">
+                        <select name="education_level" required class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 bg-white">
                         <option value="">Select education level</option>
                         <option value="secondary">Secondary School</option>
                         <option value="higher_secondary">Higher Secondary</option>
@@ -119,12 +101,17 @@
                         <option value="masters">Master's Degree</option>
                     </select>
                     </div>
+
+                    <div>
+                        <label class="block mb-2 text-gray-800 font-medium text-sm">CGPA <span class="text-red-500 ml-1">*</span></label>
+                        <input type="" name="student_dob" placeholder="Your CGPA" class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Preferred Country <span class="text-red-500 ml-1">*</span></label>
-                        <select name="preferred_country" required class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 bg-white">
+                        <select name="preferred_country" required class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 bg-white">
                         <option value="">Select country</option>
                         <option value="usa">USA</option>
                         <option value="uk">UK</option>
@@ -139,7 +126,7 @@
 
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Preferred Course/Subject</label>
-                        <input type="text" name="preferred_course" placeholder="e.g. Computer Science, Business, Engineering" class="w-full px-4 py-3.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
+                        <input type="text" name="preferred_course" placeholder="e.g. Computer Science, Business, Engineering" class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
                     </div>
                 </div>
 
