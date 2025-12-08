@@ -7,3 +7,10 @@ def homepage(request):
 
 def country_page(request):
     return render(request, "components/home/country/country_page.html")
+
+def success_page(request):
+    return render(request, "components/home/success/success_page.html")
+
+
+def free_assessment(request):
+    return render(request, "components/home/free_assessment/free_assessment.html")
