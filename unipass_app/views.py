@@ -17,3 +17,6 @@ def free_assessment(request):
 
 def contact(request):
     return render(request, "components/home/contact/contact.html")
+
+# def service(request):
+#     return render(request, "components/home/service/service_page.html")

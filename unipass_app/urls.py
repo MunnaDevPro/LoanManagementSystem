@@ -7,7 +7,8 @@ urlpatterns = [
     path("country/", country_page, name="country_page"),
     path("success/", success_page, name="success"),
     path("assessment/", free_assessment, name="free_assessment"),
-    path("contact/", contact, name="contact")
+    path("contact/", contact, name="contact"),
+    # path("service/", service, name="service")
 
 
 
