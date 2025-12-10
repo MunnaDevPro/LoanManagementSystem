@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "django.contrib.humanize",
     # Third Party Apps
     "django_extensions",
+    'ckeditor',
    
     'django_tailwind_cli',
     'django_browser_reload',
@@ -37,7 +38,18 @@ INSTALLED_APPS = [
     
 ]
 
-
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar': 'full',
+        'height': 100,       
+        'width': '70%',    
+    },
+    'small_editor': {
+        'toolbar': 'Basic',
+        'height': 100,
+        'width': 100,  
+    }
+}
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

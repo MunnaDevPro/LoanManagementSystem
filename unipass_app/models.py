@@ -3,8 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from django.core.validators import URLValidator
 from django.db import models
 from django.utils.text import slugify
-
-
+from ckeditor.fields import RichTextField
 
 class StudyDestination(models.Model):
     title = models.CharField(
@@ -159,7 +158,7 @@ class Country_page_hero_image(models.Model):
 
 class why_choose_us_question_hero_section(models.Model):
     destination = models.ForeignKey(
-        'StudyDestination', 
+        StudyDestination, 
         on_delete=models.CASCADE, 
         related_name='why_choose_us_questions',
         verbose_name="Study Destination"
@@ -167,7 +166,12 @@ class why_choose_us_question_hero_section(models.Model):
     
     question = models.CharField(
         max_length=255,
-        verbose_name="Question/Benefit Title"
+        verbose_name="Question Title"
+    )
+
+    answer = RichTextField(
+        blank=True, null=True,
+        verbose_name="Answser"
     )
     
     order = models.PositiveIntegerField(
@@ -184,35 +188,9 @@ class why_choose_us_question_hero_section(models.Model):
         return f"{self.destination.title} - Question: {self.question[:50]}"
 
 
-class why_choose_us_answer_hero_section(models.Model):
-    why_choose_us_question = models.ForeignKey(
-        why_choose_us_question_hero_section, 
-        on_delete=models.CASCADE, 
-        related_name='answers', 
-        verbose_name="Associated Question"
-    )
-    
-    answer = models.TextField(
-        verbose_name="Detailed Answer/Description"
-    )
-    
-    order = models.PositiveIntegerField(
-        default=0,
-        verbose_name="Display Order"
-    )
-
-    class Meta:
-        verbose_name = "Why Choose Us Answer Detail"
-        verbose_name_plural = "Why Choose Us Answer Details"
-        ordering = ['order']
-
-    def __str__(self):
-        return f"Answer for: {self.why_choose_us_question.question[:50]}"
-
-
 class top_programms_question(models.Model):
     destination = models.ForeignKey(
-        'StudyDestination', 
+        StudyDestination, 
         on_delete=models.CASCADE, 
         related_name='top_program_questions',
         verbose_name="Study Destination"
@@ -220,7 +198,13 @@ class top_programms_question(models.Model):
     
     question = models.CharField(
         max_length=255,
-        verbose_name="Top Program Category/Question"
+        verbose_name="Top Program Category"
+    )
+
+    description = RichTextField(
+        blank=True, null=True,
+        verbose_name="Program Details"
+
     )
     
     order = models.PositiveIntegerField(
@@ -237,43 +221,6 @@ class top_programms_question(models.Model):
         return f"{self.destination.title} - Program Q: {self.question[:50]}"
 
 
-class top_programms_answer(models.Model):
-    top_program_question = models.ForeignKey(
-        top_programms_question, 
-        on_delete=models.CASCADE, 
-        related_name='programs', 
-        verbose_name="Top Program Category"
-    )
-    
-    title = models.CharField(
-        max_length=255,
-        verbose_name="Program Title"
-    )
-    
-    description = models.TextField(
-        verbose_name="Program Details"
-    )
-    
-    link_url = models.URLField(
-        max_length=500,
-        blank=True,
-        null=True,
-        verbose_name="Program Link URL (Optional)"
-    )
-    
-    order = models.PositiveIntegerField(
-        default=0,
-        verbose_name="Display Order"
-    )
-
-    class Meta:
-        verbose_name = "Top Program Detail"
-        verbose_name_plural = "Top Program Details"
-        ordering = ['order', 'title'] 
-
-    def __str__(self):
-        return f"{self.title} under {self.top_program_question.question[:40]}"
-
 
 class popular_university(models.Model):
     destination = models.ForeignKey(
@@ -284,8 +231,16 @@ class popular_university(models.Model):
     )
     
     university_logo = models.ImageField(
+        blank=True,
+        null=True,
         upload_to='university_logos/',
         verbose_name="University Logo"
+    )
+
+    university_logo_url = models.URLField(
+        blank=True,
+        null=True,
+        verbose_name="University Logo URL"
     )
     
     university_name = models.CharField(
@@ -297,7 +252,7 @@ class popular_university(models.Model):
         max_length=500,
         blank=True,
         null=True,
-        verbose_name="External Link URL (Optional)"
+        verbose_name="External Link URL Redirect to university website"
     )
     
     order = models.PositiveIntegerField(
@@ -495,7 +450,7 @@ class AssessmentSubmission(models.Model):
     # Personal Information
     provider_first_name = models.CharField(max_length=100, verbose_name="First Name")
     provider_last_name = models.CharField(max_length=100, verbose_name="Last Name")
-    provider_title = models.CharField(max_length=100, verbose_name="Title/Designation")
+    provider_title = models.CharField(max_length=100, verbose_name="Designation")
     provider_email = models.EmailField(verbose_name="Email")
     provider_phone = models.CharField(max_length=20, verbose_name="Phone Number")
     provider_age = models.IntegerField(verbose_name="Age") 

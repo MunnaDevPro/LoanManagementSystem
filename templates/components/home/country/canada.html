@@ -94,15 +94,18 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 ">
             <!-- Left Content -->
             <div data-aos="zoom-in-right" data-aos-duration="400" class="space-y-2 md:space-y-2">
+                {% for detail in country_details %}
                 <h1 class="text-4xl md:text-4xl lg:text-4xl font-bold font-poppins mb-4 pt-3">
                     <span class="text-[var(--unipass-logo-color)]">Your Journey</span> to Study
-                    <span class="text-[var(--unipass-logo-color)]">in Canada</span> Starts Here
+                    <span class="text-[var(--unipass-logo-color)]">in {{ detail.title }}</span> Starts Here
                 </h1>
 
+
                 <p class="text-gray-500 text-base md:text-md line-clamp-4 leading-0 font-inter">
-                    Canada might be your top study abroad choice for so many reasons: academic excellence, affordable tuition, reliable post-study work options, pro-immigration policies—and much more. Learn all about Canada, and how to begin your study journey there, with
-                    the information on this page.
+                    {{ detail.description }}
                 </p>
+
+                {% endfor %}
 
                 <div class="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 gap-3 lg:gap-6 lg:pt-6">
                     <div class="flex flex-col items-center p-3 sm:p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition duration-300 border border-gray-200 transform hover:scale-[1.02] animate-pop-in" style="animation-delay: 0.1s;">
@@ -142,6 +145,7 @@
                         <img id="img-0" src="https://images.unsplash.com/photo-1517935706615-2717063c2225?w=800&h=600&fit=crop" alt="Student with CN Tower" class="w-full h-full object-cover image-transition hover:scale-110" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                     </div>
+
 
                     <!-- Small Image (Top Right) -->
                     <div data-aos="zoom-in-left" data-aos-duration="400" class="relative overflow-hidden rounded-2xl shadow-2xl image-container">

@@ -9,9 +9,7 @@ from .models import (
     Country_page_hero_section,
     Country_page_hero_image,
     why_choose_us_question_hero_section,
-    why_choose_us_answer_hero_section,
     top_programms_question,
-    top_programms_answer,
     popular_university,
     FAQItem,
 )
@@ -35,50 +33,28 @@ class CountryPageHeroSectionInline(admin.StackedInline):
     fields = ['title', 'slug', 'description']
 
 
-class WhyChooseUsAnswerInline(admin.TabularInline):
-    model = why_choose_us_answer_hero_section
-    extra = 1
-    fields = ['answer', 'order']
 
 
 class WhyChooseUsQuestionAdmin(admin.ModelAdmin):
     list_display = ['question', 'destination', 'order']
     list_filter = ['destination']
     search_fields = ['question']
-    inlines = [WhyChooseUsAnswerInline]
 
 
 class WhyChooseUsQuestionInline(admin.StackedInline):
     model = why_choose_us_question_hero_section
     extra = 1
     fields = ['question', 'order']
-    inlines = [WhyChooseUsAnswerInline]
 
 
-class TopProgrammsAnswerInline(admin.TabularInline):
-    model = top_programms_answer
-    extra = 1
-    fields = ['title', 'description', 'link_url', 'order']
 
 
-class TopProgrammsQuestionAdmin(admin.ModelAdmin):
-    list_display = ['question', 'destination', 'order']
-    list_filter = ['destination']
-    search_fields = ['question']
-    inlines = [TopProgrammsAnswerInline]
-
-
-class TopProgrammsQuestionInline(admin.StackedInline):
-    model = top_programms_question
-    extra = 1
-    fields = ['question', 'order']
-    inlines = [TopProgrammsAnswerInline]
 
 
 class PopularUniversityInline(admin.TabularInline):
     model = popular_university
     extra = 1
-    fields = ['university_logo', 'university_name', 'link_url', 'order']
+    fields = ['university_logo', 'university_name', 'university_logo_url', 'link_url', 'order']
 
 
 @admin.register(StudyDestination)
@@ -90,7 +66,6 @@ class StudyDestinationAdmin(admin.ModelAdmin):
         CountryPageHeroSectionInline,
         CountryPageHeroImageInline,
         WhyChooseUsQuestionInline,
-        TopProgrammsQuestionInline,
         PopularUniversityInline,
     ]
     prepopulated_fields = {'slug': ('title',)}
@@ -104,13 +79,11 @@ class FAQItemAdmin(admin.ModelAdmin):
 
 
 admin.site.register(why_choose_us_question_hero_section, WhyChooseUsQuestionAdmin)
-admin.site.register(top_programms_question, TopProgrammsQuestionAdmin)
+admin.site.register(top_programms_question)
 
 
 admin.site.register(Country_page_hero_section)
 admin.site.register(Country_page_hero_image)
-admin.site.register(why_choose_us_answer_hero_section)
-admin.site.register(top_programms_answer)
 admin.site.register(popular_university)
 
 

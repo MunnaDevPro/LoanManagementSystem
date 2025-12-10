@@ -5,25 +5,33 @@
         <div class="text-center mb-12 md:mb-16 flex justify-center items-center">
             <div class="w-full max-w-3xl px-4 mx-auto">
                 <h1 data-aos="zoom-in" data-aos-duration="400" class="text-3xl md:text-4xl lg:text-4xl font-bold text-gray-700 mb-4">
-                    Popular University in <span class="text-[var(--unipass-logo-color)]">Canada</span>
+                    Popular University in <span class="text-[var(--unipass-logo-color)]">{{ country.title }}</span>
                 </h1>
                 <p data-aos="zoom-in" data-aos-duration="500" class="font-medium text-gray-500 font-inter px-4 md:px-12 lg:px-20">
-                    The USA has many great universities known for top-quality, important research, and lots of programs to choose from.
+                    The {{ country.title }} has many great universities known for top-quality, important research, and lots of programs to choose from.
                 </p>
             </div>
         </div>
 
         <!-- Universities Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
-            <!-- Western University -->
+            {% for pop_university in popular_universities %}
             <div data-aos="zoom-in-up" data-aos-duration="400" class="group bg-white rounded-lg shadow-sm p-4 flex flex-col items-center justify-center border border-transparent hover:shadow-md hover:border-[var(--unipass-logo-color)] transition duration-500 ease-in-out">
 
                 <div class="w-20 h-20 mb-3 flex items-center justify-center">
-                    <img src="{% static 'image/university_logo/western_university.png' %}" alt="Alabama State University" class="max-w-full max-h-full object-contain">
+
+                    {% if pop_university.university_logo %}
+                    <img src="{{ pop_university.university_logo.url }}" alt="{{ pop_university.university_name }}" class="max-w-full max-h-full object-contain"> {% elif pop_university.university_logo_url %}
+                    <img src="{{ pop_university.university_logo_url }}" alt="{{ pop_university.university_name }}" class="max-w-full max-h-full object-contain"> {% else %}
+                    <img src="{% static 'image/placeholder/default_logo.png' %}" alt="No Logo Available" class="max-w-full max-h-full object-contain"> {% endif %}
+
                 </div>
-                <a href="https://www.uwo.ca/index.html" class="cursor-pointer text-center text-gray-600 font-semibold text-xs uppercase tracking-wide group-hover:text-[var(--unipass-logo-color)] transition duration-500 ease-in-out"> Western University
-                </a>
+
+                <a href="{{ pop_university.link_url }}" class="cursor-pointer text-center text-gray-600 font-semibold text-xs uppercase tracking-wide group-hover:text-[var(--unipass-logo-color)] transition duration-500 ease-in-out">
+            {{ pop_university.university_name }}
+        </a>
             </div>
+            {% endfor %}
 
             <!--  University of Alberta -->
             <div data-aos="zoom-in-up" data-aos-duration="450" class="group bg-white rounded-lg shadow-sm p-4 flex flex-col items-center justify-center border border-transparent hover:shadow-md hover:border-[var(--unipass-logo-color)] transition duration-500 ease-in-out">
