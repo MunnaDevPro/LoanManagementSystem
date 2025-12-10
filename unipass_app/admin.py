@@ -20,7 +20,7 @@ from .models import (
 class CountryPageHeroImageInline(admin.TabularInline):
     model = Country_page_hero_image
     extra = 1
-    fields = ['hero_image', 'caption', 'is_primary']
+    fields = ['hero_image', 'link_url', 'caption', 'is_primary']
     verbose_name = "Image"
     verbose_name_plural = "Hero Images"
 
@@ -31,6 +31,8 @@ class CountryPageHeroSectionInline(admin.StackedInline):
     verbose_name = "Hero Section Content"
     verbose_name_plural = "Hero Section Content"
     max_num = 1
+    prepopulated_fields = {'slug': ('title',)}
+    fields = ['title', 'slug', 'description']
 
 
 class WhyChooseUsAnswerInline(admin.TabularInline):
@@ -81,9 +83,9 @@ class PopularUniversityInline(admin.TabularInline):
 
 @admin.register(StudyDestination)
 class StudyDestinationAdmin(admin.ModelAdmin):
-    list_display = ['title', 'is_published']
+    list_display = ['title', 'slug', 'is_published']
     list_filter = ['is_published']
-    search_fields = ['title']
+    search_fields = ['title','slug']
     inlines = [
         CountryPageHeroSectionInline,
         CountryPageHeroImageInline,
@@ -91,8 +93,7 @@ class StudyDestinationAdmin(admin.ModelAdmin):
         TopProgrammsQuestionInline,
         PopularUniversityInline,
     ]
-    prepopulated_fields = {'link_url': ('title',)}
-
+    prepopulated_fields = {'slug': ('title',)}
 
 @admin.register(FAQItem)
 class FAQItemAdmin(admin.ModelAdmin):

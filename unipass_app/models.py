@@ -1,6 +1,9 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.core.validators import URLValidator
+from django.db import models
+from django.utils.text import slugify
+
 
 
 class StudyDestination(models.Model):
@@ -8,7 +11,17 @@ class StudyDestination(models.Model):
         max_length=100,
         verbose_name="Destination Title",
     )
+    slug = models.SlugField(
+        max_length=100,
+        blank=True,
+        null=True,
+        unique=True,
+        db_index=True,
+        verbose_name="Slug (for URL)",
+    )
     image = models.ImageField(
+        blank=True,
+        null=True,
         upload_to='destination_images/',
         verbose_name="Background Image",
     )
@@ -29,11 +42,27 @@ class StudyDestination(models.Model):
         verbose_name_plural = "Study Destination Cards"
         ordering = ['-id']
 
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+
+            original_slug = self.slug
+            counter = 1
+            while StudyDestination.objects.filter(slug=self.slug).exists():
+                self.slug = f'{original_slug}-{counter}'
+                counter += 1
+                
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.title
 
 
+
+
 class Country_page_hero_section(models.Model):
+
     destination = models.OneToOneField(
         StudyDestination, 
         on_delete=models.CASCADE, 
@@ -46,6 +75,15 @@ class Country_page_hero_section(models.Model):
         max_length=100,
         verbose_name="Hero Title", )
     
+    slug = models.SlugField(
+        max_length=100,
+        blank=True,
+        null=True,
+        unique=True,
+        db_index=True,
+        verbose_name="Slug (for URL)",
+    )
+    
     description = models.TextField()
     
 
@@ -54,9 +92,28 @@ class Country_page_hero_section(models.Model):
         verbose_name_plural = "Country Page Hero Sections"
     
     def __str__(self):
-        return f"Hero Section for {self.destination.title}"
+        try:
+            return f"Hero Section for {self.destination.title}"
+        except StudyDestination.DoesNotExist:
+            return f"Hero Section (No Destination Linked)"
 
- 
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+            
+            original_slug = self.slug
+            counter = 1
+            queryset = Country_page_hero_section.objects.all()
+            if self.pk:
+                queryset = queryset.exclude(pk=self.pk)
+            
+            while queryset.filter(slug=self.slug).exists():
+                self.slug = f'{original_slug}-{counter}'
+                counter += 1
+                
+        super().save(*args, **kwargs)
+
+
 class Country_page_hero_image(models.Model):
     destination = models.ForeignKey(
         StudyDestination, 
@@ -66,8 +123,17 @@ class Country_page_hero_image(models.Model):
     )
     
     hero_image = models.ImageField(
+        blank=True,
+        null=True,
         upload_to='country_hero_images/',
         verbose_name="Hero Image File"
+    )
+
+    link_url = models.URLField(
+        max_length=200,
+        blank=True,
+        null=True,
+        verbose_name="Link URL (Optional)",
     )
     
     caption = models.CharField(
@@ -89,7 +155,8 @@ class Country_page_hero_image(models.Model):
 
     def __str__(self):
         return f"Image for {self.destination.title} ({'Primary' if self.is_primary else 'Secondary'})"
-    
+
+
 class why_choose_us_question_hero_section(models.Model):
     destination = models.ForeignKey(
         'StudyDestination', 
@@ -115,6 +182,7 @@ class why_choose_us_question_hero_section(models.Model):
 
     def __str__(self):
         return f"{self.destination.title} - Question: {self.question[:50]}"
+
 
 class why_choose_us_answer_hero_section(models.Model):
     why_choose_us_question = models.ForeignKey(
@@ -167,6 +235,7 @@ class top_programms_question(models.Model):
 
     def __str__(self):
         return f"{self.destination.title} - Program Q: {self.question[:50]}"
+
 
 class top_programms_answer(models.Model):
     top_program_question = models.ForeignKey(
@@ -275,7 +344,6 @@ class FAQItem(models.Model):
         return self.question_text
 
 
-
 class VisaSuccessStory(models.Model):
     STATUS_CHOICES = [
         ('APPROVED', 'VISA APPROVED'),
@@ -316,7 +384,6 @@ class VisaSuccessStory(models.Model):
     def __str__(self):
         return f"{self.student_name} ({self.university_name})"
     
-
 
 class SuccessStory(models.Model):
  
@@ -469,7 +536,6 @@ class AssessmentSubmission(models.Model):
         return f"Assessment for {self.provider_first_name} {self.provider_last_name} ({self.provider_email})"
 
 
-
 class ConsultationRequest(models.Model):
     COUNTRY_CHOICES = [
         ('usa', 'United States'),
@@ -599,8 +665,6 @@ class ContactDetails(models.Model):
         return f"Global Contact Details: {self.email_address}"
     
 
-
-
 class CommunitySection(models.Model):
     title = models.CharField(
         max_length=100,
@@ -666,8 +730,6 @@ class SocialMediaLink(models.Model):
 
     def __str__(self):
         return f"{self.get_platform_display()} Link"
-
-
 
 
 class OfficeLocation(models.Model):

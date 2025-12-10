@@ -32,10 +32,11 @@
             <!-- Right Column - FAQ Items -->
 
             <div class="space-y-3 lg:pr-12 lg:mt-12">
+                {% for fq_answer in frequently_question %}
                 <div data-aos="fade-left" data-aos-duration="500" class="bg-gray-50 rounded-lg overflow-hidden">
                     <button onclick="toggleFAQ(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-100 transition-colors duration-200">
                         <span class="font-inter text-gray-800 font-medium text-base sm:text-lg pr-4">
-                            How can I find my dream program?
+                            {{ fq_answer.question_text }}
                         </span>
                         <svg class="w-5 h-5 text-gray-600 flex-shrink-0 transition-transform duration-200 chevron"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -45,86 +46,13 @@
                     </button>
                     <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
                         <div class="px-5 pb-5 pt-5 text-gray-600 text-[15px] leading-1 ">
-                            <p>Our expert counselors will help you! We conduct a thorough Assessment and Evaluation based on your academic qualifications, career goals, and financial profile. We then match you with accredited institutions and programs that
-                                offer the best fit across various countries like Canada, the UK, Australia, and more.</p>
+                            <p>{{ fq_answer.answer_text }}.</p>
                         </div>
                     </div>
                 </div>
+                {% endfor %}
 
-                <div data-aos="fade-left" data-aos-duration="550" class="bg-gray-50 rounded-lg overflow-hidden">
-                    <button onclick="toggleFAQ(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-100 transition-colors duration-200">
-                        <span class="font-inter text-gray-800 font-medium text-base sm:text-lg pr-4">
-                            How do I apply once I've found the right program?
-                        </span>
-                        <svg class="w-5 h-5 text-gray-600 flex-shrink-0 transition-transform duration-200 chevron"
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
-                            </path>
-                        </svg>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
-                        <div class="px-5 pb-5 pt-5 text-gray-600 text-[15px] leading-1">
-                            <p>Once you choose a program, Unipass handles the entire application process. We assist with preparing and submitting your application documents, securing your admission, coordinating tuition fee payments, and providing on-going
-                                support until you receive your Letter of Acceptance (LOA).</p>
-                        </div>
-                    </div>
-                </div>
 
-                <div data-aos="fade-left" data-aos-duration="600" class="bg-gray-50 rounded-lg overflow-hidden">
-                    <button onclick="toggleFAQ(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-100 transition-colors duration-200">
-                        <span class="font-inter text-gray-800 font-medium text-base sm:text-lg pr-4">
-                            Why should I use Unipass Immigration?
-                        </span>
-                        <svg class="w-5 h-5 text-gray-600 flex-shrink-0 transition-transform duration-200 chevron"
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
-                            </path>
-                        </svg>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
-                        <div class="px-5 pb-5 pt-5 text-gray-600 text-[15px] leading-1">
-                            <p>Unipass offers an A-Z approach to overseas education. We provide personalized career counseling, program placement, expert visa processing assistance, and essential auxiliary services like accommodation arrangement, discounted
-                                flights, and pre-departure orientation. We aim to make your journey to studying abroad seamless and successful.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div data-aos="fade-left" data-aos-duration="650" class="bg-gray-50 rounded-lg overflow-hidden">
-                    <button onclick="toggleFAQ(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-100 transition-colors duration-200">
-                        <span class="font-inter text-gray-800 font-medium text-base sm:text-lg pr-4">
-                            Which countries can I apply to study in?
-                        </span>
-                        <svg class="w-5 h-5 text-gray-600 flex-shrink-0 transition-transform duration-200 chevron"
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
-                            </path>
-                        </svg>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
-                        <div class="px-5 pb-5 pt-5 text-gray-600 text-[15px] leading-1">
-                            <p>We work with a wide network of accredited institutions across many popular study destinations. This includes, but is not limited to: Canada, USA, Australia, New Zealand, the United Kingdom, and various European and Asian countries.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div data-aos="fade-left" data-aos-duration="700" class="bg-gray-50 rounded-lg overflow-hidden">
-                    <button onclick="toggleFAQ(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-100 transition-colors duration-200">
-                        <span class="font-inter text-gray-800 font-medium text-base sm:text-lg pr-4">
-                            I've applied, so what's next?
-                        </span>
-                        <svg class="w-5 h-5 text-gray-600 flex-shrink-0 transition-transform duration-200 chevron"
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
-                            </path>
-                        </svg>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
-                        <div class="px-5 pb-5 pt-5 text-gray-600 text-[15px] leading-1">
-                            <p>The next crucial step is Visa Processing. Once you have your LOA, we will guide you through preparing your visa application, coordinating medical bookings, and submitting all documents to the consulate. Following visa approval,
-                                we arrange for your accommodation, flight bookings, and pre-departure orientation**.</p>
-                        </div>
-                    </div>
-                </div>
             </div>
 
         </div>
