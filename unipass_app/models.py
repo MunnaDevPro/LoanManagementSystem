@@ -708,3 +708,19 @@ class OfficeLocation(models.Model):
     def __str__(self):
         return f"Office Map Configuration"
 
+
+
+class WhatsappContact(models.Model):
+    unipass_phone_number = models.CharField(
+        max_length=20,
+        verbose_name="Official WhatsApp Number (with country code)",
+        help_text="Enter the number in international format,"
+    )
+
+    class Meta:
+        verbose_name = "WhatsApp Contact Setting"
+        verbose_name_plural = "WhatsApp Contact Settings"
+
+    def __str__(self):
+        return self.unipass_phone_number
+

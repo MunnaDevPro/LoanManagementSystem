@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import OfficeLocation, CommunitySection, SocialMediaLink, ContactDetails, AssessmentSubmission, VisaSuccessStory, SuccessStory, SiteHeader, ConsultationRequest
+from .models import WhatsappContact, OfficeLocation, CommunitySection, SocialMediaLink, ContactDetails, AssessmentSubmission, VisaSuccessStory, SuccessStory, SiteHeader, ConsultationRequest
 
 
 from .models import (
@@ -351,3 +351,19 @@ class OfficeLocationAdmin(admin.ModelAdmin):
     fields = ('office_address', 'map_iframe_url')
     
     list_display_links = ('map_iframe_url',)
+
+
+
+
+
+@admin.register(WhatsappContact)
+class WhatsappContactAdmin(admin.ModelAdmin):
+    list_display = ('unipass_phone_number',)
+    
+    fieldsets = (
+        (None, {
+            'fields': ('unipass_phone_number',),
+            'description': "Configure the single official WhatsApp number for counseling requests."
+        }),
+    )
+    
