@@ -267,7 +267,7 @@
                     </a>
 
                     <!-- Dropdown Menu -->
-                    <div class="dropdown-menu">
+                    <!-- <div class="dropdown-menu">
                         <a href="" class="dropdown-item">
                             <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -275,25 +275,8 @@
                             </svg>
                             <span>Student Visa</span>
                         </a>
-                        <!-- <a href="#immigration" class="dropdown-item">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
-                            </svg>
-                            <span>Immigration Services</span>
-                        </a>
-                        <a href="#work-permit" class="dropdown-item">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                            </svg>
-                            <span>Work Permit</span>
-                        </a>
-                        <a href="#study-abroad" class="dropdown-item">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                            </svg>
-                            <span>Study Abroad</span>
-                        </a> -->
-                    </div>
+
+                    </div> -->
                 </div>
 
                 <!-- Desktop Destination Dropdown -->
@@ -761,89 +744,88 @@
 
             <!-- Modal Body -->
             <div class="p-8">
-                <form id="consultationForm">
-                    <!-- Row 1: Full Name & Email -->
+
+                <form id="consultationForm" action="{% url 'submit_consultation' %}" method="post">
+                    {% csrf_token %}
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
-                            <label for="fullName" class="block text-gray-700 font-medium mb-2">
+                            <label for="full_name" class="block text-gray-700 font-medium mb-2">
                                 Full Name <span class="text-red-500">*</span>
                             </label>
-                            <input type="text" id="fullName" required placeholder="Enter your full name" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
+                            <input type="text" name="full_name" id="fullName" required placeholder="Enter your full name" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
                         </div>
                         <div>
                             <label for="email" class="block text-gray-700 font-medium mb-2">
                                 Email Address <span class="text-red-500">*</span>
                             </label>
-                            <input type="email" id="email" required placeholder="your.email@example.com" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
+                            <input type="email" name="email" id="email" required placeholder="your.email@example.com" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
                         </div>
                     </div>
 
-                    <!-- Row 2: Phone & Country -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
                             <label for="phone" class="block text-gray-700 font-medium mb-2">
                                 Phone Number <span class="text-red-500">*</span>
                             </label>
-                            <input type="tel" id="phone" required placeholder="+880 1XXX-XXXXXX" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
+                            <input type="tel" name="phone_number" id="phone" required placeholder="+880 1XXX-XXXXXX" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
                         </div>
                         <div>
                             <label for="country" class="block text-gray-700 font-medium mb-2">
                                 Preferred Study Destination <span class="text-red-500">*</span>
                             </label>
-                            <select id="country" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white">
-                                <option value="">Select a country</option>
-                                <option value="usa">🇺🇸 United States</option>
-                                <option value="uk">🇬🇧 United Kingdom</option>
-                                <option value="canada">🇨🇦 Canada</option>
-                                <option value="australia">🇦🇺 Australia</option>
-                                <option value="germany">🇩🇪 Germany</option>
-                                <option value="france">🇫🇷 France</option>
-                                <option value="netherlands">🇳🇱 Netherlands</option>
-                                <option value="malaysia">🇲🇾 Malaysia</option>
-                                <option value="other">🌍 Other</option>
+                            <select id="country" name="preferred_country" required class=" w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white ">
+                                <option value=" ">Select a country</option>
+                                <option value="usa ">United States</option>
+                                <option value="uk ">United Kingdom</option>
+                                <option value="canada ">Canada</option>
+                                <option value="australia ">Australia</option>
+                                <option value="germany ">Germany</option>
+                                <option value="france ">France</option>
+                                <option value="netherlands ">Netherlands</option>
+                                <option value="malaysia ">Malaysia</option>
+                                <option value="other "> Other</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Row 3: Study Level & Intake Year -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 ">
                         <div>
-                            <label for="studyLevel" class="block text-gray-700 font-medium mb-2">
-                                Study Level <span class="text-red-500">*</span>
+                            <label for="studyLevel " class="block text-gray-700 font-medium mb-2 ">
+                                Study Level <span class="text-red-500 ">*</span>
                             </label>
-                            <select id="studyLevel" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white">
-                                <option value="">Select study level</option>
-                                <option value="bachelor"> Bachelor's Degree</option>
-                                <option value="master"> Master's Degree</option>
-                                <option value="phd">PhD</option>
-                                <option value="diploma"> Diploma</option>
-                                <option value="language">Language Course</option>
+                            <select id="studyLevel " name="study_level" required class=" w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white ">
+                                <option value=" ">Select study level</option>
+                                <option value="bachelor "> Bachelor's Degree</option>
+                                <option value="master "> Master's Degree</option>
+                                <option value="phd ">PhD</option>
+                                <option value="diploma "> Diploma</option>
+                                <option value="language ">Language Course</option>
                             </select>
                         </div>
                         <div>
-                            <label for="intakeYear" class="block text-gray-700 font-medium mb-2">
-                                Preferred Intake Year <span class="text-red-500">*</span>
+                            <label for="intakeYear " class="block text-gray-700 font-medium mb-2 ">
+                                Preferred Intake Year <span class="text-red-500 ">*</span>
                             </label>
-                            <select id="intakeYear" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white">
-                                <option value="">Select year</option>
-                                <option value="2025">2025</option>
-                                <option value="2026">2026</option>
-                                <option value="2027">2027</option>
+                            <select id="intakeYear " name="intake_year" required class=" w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white ">
+                                <option value=" ">Select year</option>
+                                <option value="2025 ">2025</option>
+                                <option value="2026 ">2026</option>
+                                <option value="2027 ">2027</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Message -->
-                    <div class="mb-6">
-                        <label for="message" class="block text-gray-700 font-medium mb-2">
+                    <div class="mb-6 ">
+                        <label for="message " class="block text-gray-700 font-medium mb-2 ">
                             Additional Information
                         </label>
-                        <textarea id="message" rows="4" placeholder="Tell us about your academic background, preferred field of study, or any specific questions you have..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all resize-vertical"></textarea>
+                        <textarea id="message " name="additional_info" rows=" 4 " placeholder="Tell us about your academic background, preferred field of study, or any specific questions you have... " class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2
+                            focus:ring-blue-200 outline-none transition-all resize-vertical "></textarea>
                     </div>
 
                     <!-- Submit Button -->
-                    <button type="submit" class="w-full text-white bg-blue-500 font-semibold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-md">
-                        Submit Consultation Request
+                    <button type="submit " class="w-full text-white bg-blue-400 hover:bg-blue-500 font-semibold py-4 px-6 rounded-lg transition-all duration-300 transform ">
+                        Submit Request
                     </button>
                 </form>
 
@@ -891,23 +873,49 @@
     });
 
     // Form submission
-    consultationForm.addEventListener('submit', (e) => {
-        e.preventDefault();
+    // Form submission - USING FETCH FOR AJAX
+    consultationForm.addEventListener('submit', async(e) => {
+        e.preventDefault(); // Stop the default form submission
 
-        const formData = {
-            fullName: document.getElementById('fullName').value,
-            email: document.getElementById('email').value,
-            phone: document.getElementById('phone').value,
-            country: document.getElementById('country').value,
-            studyLevel: document.getElementById('studyLevel').value,
-            intakeYear: document.getElementById('intakeYear').value,
-            message: document.getElementById('message').value
-        };
+        const url = consultationForm.getAttribute('action');
+        const method = consultationForm.getAttribute('method');
+        const formElement = new FormData(consultationForm);
 
-        console.log('Form submitted:', formData);
-        alert('Thank you for your consultation request! We will contact you within 24 hours.');
+        // Get the CSRF token from the hidden input field
+        // (This is crucial for security in Django)
+        const csrfToken = formElement.get('csrfmiddlewaretoken');
 
-        consultationForm.reset();
-        closeModal();
+        try {
+            const response = await fetch(url, {
+                method: method,
+                // body: formElement, // Use this if you want to handle file uploads
+
+                // For simple form data, convert to URLSearchParams
+                body: new URLSearchParams(formElement),
+
+                // Set headers for standard form submission and CSRF
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    // 'Content-Type': 'application/x-www-form-urlencoded' // fetch usually sets this
+                }
+            });
+
+            // The Django view returns a JsonResponse, so we read it
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                // Success case
+                alert(data.message);
+                consultationForm.reset();
+                closeModal();
+            } else {
+                // Error case (e.g., 400 or success=False)
+                alert(`Submission failed: ${data.message || 'An unknown error occurred.'}`);
+            }
+
+        } catch (error) {
+            console.error('Network or parsing error:', error);
+            alert('There was a problem connecting to the server. Please try again.');
+        }
     });
 </script>

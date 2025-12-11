@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from unipass_app.models import StudyDestination, FAQItem, Country_page_hero_section
 import json
 from django.http import JsonResponse
-from unipass_app.models import AssessmentSubmission
+from unipass_app.models import AssessmentSubmission,ConsultationRequest
 
 
 def homepage(request):
@@ -60,8 +60,18 @@ def success_page(request):
 def submit_assessment(request):
 
     if request.method == "POST":
-
         data = request.POST
+
+        provider_age_str = data.get('provider_age')
+        provider_age = int(provider_age_str) if provider_age_str and provider_age_str.isdigit() else None
+        
+        cgpa_val = data.get('cgpa', None)
+        preferred_course_val = data.get('preferred_course', None)
+        additional_info_val = data.get('additional_info', None)
+
+
+        if not provider_age:
+             return JsonResponse({'success': False, 'message': 'Age is required and must be a number.'}, status=400)
 
 
         submission = AssessmentSubmission(
@@ -70,18 +80,24 @@ def submit_assessment(request):
             provider_title=data.get('provider_title'),
             provider_email=data.get('provider_email'),
             provider_phone=data.get('provider_phone'),
-            provider_age=int(data.get('provider_age')),
+            
+            provider_age=provider_age, 
+            
             education_level=data.get('education_level'),
-            cgpa=data.get('cgpa') if data.get('cgpa') else None, 
+            
+            cgpa=cgpa_val, 
             preferred_country=data.get('preferred_country'),
-            preferred_course=data.get('preferred_course') if data.get('preferred_course') else None,
-            additional_info=data.get('additional_info') if data.get('additional_info') else None, 
+            preferred_course=preferred_course_val,
+            additional_info=additional_info_val, 
         )
-        submission.save()
-        submission.full_clean()
 
-
-        return JsonResponse({'success': True, 'message': 'Submission successful!'}, status=200)
+        try:
+            submission.full_clean() 
+            submission.save()
+            return JsonResponse({'success': True, 'message': 'Submission successful!'}, status=200)
+        except Exception as e:
+            print(f"Database Save Error: {e}")
+            return JsonResponse({'success': False, 'message': f'Submission failed: {e}'}, status=500)
 
     return render(request, "components/home/free_assessment/free_assessment.html")
 
@@ -90,3 +106,41 @@ def submit_assessment(request):
 def contact(request):
     return render(request, "components/home/contact/contact.html")
 
+
+
+def submit_consultation_request(request):
+    if request.method == "POST":
+
+        full_name = request.POST.get('full_name')
+        email = request.POST.get('email')
+        phone_number = request.POST.get('phone_number')
+        preferred_country = request.POST.get('preferred_country')
+        study_level = request.POST.get('study_level')
+        intake_year_str = request.POST.get('intake_year')
+        additional_info = request.POST.get('additional_info')
+
+        try:
+            if not all([full_name, email, phone_number, preferred_country, study_level, intake_year_str]):
+                return JsonResponse({'success': False, 'message': 'Missing required fields.'}, status=400)
+
+            try:
+                intake_year = int(intake_year_str)
+            except ValueError:
+                return JsonResponse({'success': False, 'message': 'Invalid intake year format.'}, status=400)
+                
+
+            ConsultationRequest.objects.create(
+                full_name=full_name,
+                email=email,
+                phone_number=phone_number,
+                preferred_country=preferred_country.strip(),
+                study_level=study_level.strip(),
+                intake_year=intake_year,
+                additional_info=additional_info if additional_info else '', 
+            )
+
+            return JsonResponse({'success': True, 'message': 'Consultation request submitted successfully!'})
+        
+        except Exception as e:
+            print(f"Error submitting request: {e}")
+            return JsonResponse({'success': False, 'message': 'An unexpected error occurred.'}, status=500)

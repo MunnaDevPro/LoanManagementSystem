@@ -1,5 +1,5 @@
 from django.urls import path
-from unipass_app.views import homepage,country_details,success_page,submit_assessment,contact,country_page
+from unipass_app.views import homepage,country_details,success_page,submit_assessment,contact,country_page,submit_consultation_request
 
 urlpatterns = [
     
@@ -9,7 +9,7 @@ urlpatterns = [
     path("success/", success_page, name="success"),
     path("assessment/", submit_assessment, name="free_assessment"),
     path("contact/", contact, name="contact"),
-    # path("service/", service, name="service")
+    path('submit-consultation/',submit_consultation_request, name='submit_consultation'),
 
 
 

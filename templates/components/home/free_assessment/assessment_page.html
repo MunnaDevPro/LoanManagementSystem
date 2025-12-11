@@ -43,7 +43,9 @@
             <h1 class="text-3xl md:text-4xl text-slate-800 text-center mb-4 font-semibold"> Assessment Form</h1>
             <p class="text-center text-gray-600 mb-10">Ensure all sections are filled out to enable a comprehensive assessment.</p>
 
+            <div id="responseMessage" class="hidden" role="alert"></div>
             <form id="assessmentForm" action="{% url 'free_assessment' %}" method="post">
+                {% csrf_token %}
                 <h2 class="text-2xl text-slate-800 mt-0 mb-6 pb-3 border-b-2 border-gray-200 font-semibold">I. Personal Information</h2>
 
                 <div class="mb-6">
@@ -78,8 +80,7 @@
 
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Age <span class="text-red-500 ml-1">*</span></label>
-                        <input type="number" name="provider_email" placeholder="Enter your age" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
-                    </div>
+                        <input type="number" name="provider_age" placeholder="Enter your age" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">                        </div>
                 </div>
 
 
@@ -94,34 +95,33 @@
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Education Level <span class="text-red-500 ml-1">*</span></label>
                         <select name="education_level" required class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 bg-white">
-                        <option value="">Select education level</option>
-                        <option value="secondary">Secondary School</option>
-                        <option value="higher_secondary">Higher Secondary</option>
-                        <option value="bachelor">Bachelor's Degree</option>
-                        <option value="masters">Master's Degree</option>
-                    </select>
+                            <option value="">Select education level</option>
+                            <option value="secondary">Secondary School</option>
+                            <option value="higher_secondary">Higher Secondary</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="masters">Master's Degree</option>
+                        </select>
                     </div>
 
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">CGPA <span class="text-red-500 ml-1">*</span></label>
-                        <input type="" name="student_dob" placeholder="Your CGPA" class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">
-                    </div>
+                        <input type="number" name="cgpa" step="0.01" placeholder="Your CGPA" class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10">                        </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                     <div>
                         <label class="block mb-2 text-gray-800 font-medium text-sm">Preferred Country <span class="text-red-500 ml-1">*</span></label>
                         <select name="preferred_country" required class="w-full px-4 py-2.5 border border-gray-300 rounded-md text-sm transition-all focus:outline-none focus:border-blue-900 focus:ring-4 focus:ring-blue-900/10 bg-white">
-                        <option value="">Select country</option>
-                        <option value="usa">USA</option>
-                        <option value="uk">UK</option>
-                        <option value="canada">Canada</option>
-                        <option value="australia">Australia</option>
-                        <option value="germany">Germany</option>
-                        <option value="sweden">Sweden</option>
-                        <option value="new_zealand">New Zealand</option>
-                        <option value="malaysia">Malaysia</option>
-                    </select>
+                            <option value="">Select country</option>
+                            <option value="usa">USA</option>
+                            <option value="uk">UK</option>
+                            <option value="canada">Canada</option>
+                            <option value="australia">Australia</option>
+                            <option value="germany">Germany</option>
+                            <option value="sweden">Sweden</option>
+                            <option value="new_zealand">New Zealand</option>
+                            <option value="malaysia">Malaysia</option>
+                        </select>
                     </div>
 
                     <div>
@@ -136,8 +136,8 @@
                 </div>
 
                 <button type="submit" class="w-full px-4 py-4 bg-gray-400 text-white rounded-lg text-lg font-semibold transition-all hover:bg-gray-600 mt-8">
-                Submit Assessment
-            </button>
+                    Submit Assessment
+                </button>
             </form>
         </div>
     </div>
@@ -145,21 +145,88 @@
     <script>
         (function() {
             const form = document.getElementById('assessmentForm');
-            const successMessage = document.getElementById('successMessage');
+            const responseMessage = document.getElementById('responseMessage');
+
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
 
-                successMessage.classList.remove('hidden');
-                form.reset();
-                successMessage.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'center'
-                });
+                // Collect form data
+                const formData = new FormData(form);
+                const csrftoken = getCookie('csrftoken');
 
-                setTimeout(() => {
-                    successMessage.classList.add('hidden');
-                }, 5000);
+                if (responseMessage) {
+                    responseMessage.textContent = '';
+                    responseMessage.className = 'hidden';
+                }
+
+                fetch(form.action, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrftoken, // Include CSRF token in the header
+                        },
+                        body: formData // The collected form data
+                    })
+                    .then(response => response.json().then(data => ({
+                        status: response.status,
+                        body: data
+                    }))) // Get status and JSON body
+                    .then(({
+                        status,
+                        body
+                    }) => {
+
+                        // --- 3. Handle the JSON response from your Django view ---
+                        if (status === 200 && body.success) {
+                            // Success case: Django returned success: True
+                            if (responseMessage) {
+                                responseMessage.textContent = body.message || 'Submission successful!';
+                                responseMessage.className = 'p-4 bg-green-100 text-green-700 rounded-md'; // Example success styling
+                                form.reset();
+                            }
+                        } else {
+                            // Failure case: Django returned success: False (400 or 500 status)
+                            const errorMessage = body.message || `An error occurred (Status ${status}).`;
+                            if (responseMessage) {
+                                responseMessage.textContent = errorMessage;
+                                responseMessage.className = 'p-4 bg-red-100 text-red-700 rounded-md'; // Example error styling
+                            }
+                        }
+
+                        // Scroll to the message
+                        if (responseMessage) {
+                            responseMessage.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        // Network or other critical error
+                        console.error('Fetch Error:', error);
+                        if (responseMessage) {
+                            responseMessage.textContent = 'A critical network error occurred. Please try again.';
+                            responseMessage.className = 'p-4 bg-red-100 text-red-700 rounded-md';
+                            responseMessage.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
             });
         })();
     </script>
