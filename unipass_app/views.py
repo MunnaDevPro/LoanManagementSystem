@@ -6,7 +6,7 @@ from unipass_app.models import AssessmentSubmission,ConsultationRequest
 from urllib.parse import urlencode
 import urllib.parse
 from django.urls import reverse
-
+import time
 
 from unipass_app.models import WhatsappContact
 
@@ -137,15 +137,26 @@ def confirmation_page_for_consultation(request):
     )
    
     encoded_message_forconsultation = urllib.parse.quote(message_text_for_consulation)
+
+    timestamp = int(time.time()) 
+    whatsapp_url = f"https://wa.me/{TARGET_WHATSAPP_NUMBER}?text={encoded_message_forconsultation}&t={timestamp}"
     
-    whatsapp_url = f"https://wa.me/{TARGET_WHATSAPP_NUMBER}?text={encoded_message_forconsultation}"
+    # whatsapp_url = f"https://wa.me/{TARGET_WHATSAPP_NUMBER}?text={encoded_message_forconsultation}"
     
     context = {
         'name': name,
         'whatsapp_url': whatsapp_url,
+
+
     }
+    response = render(request, "components/home/confirmation/confirmation_page_consultation.html", context)
+    response['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response['Pragma'] = 'no-cache'
+    response['Expires'] = '0'
     
-    return render(request, "components/home/confirmation/confirmation_page.html", context)
+    return response
+    
+    # return render(request, "components/home/confirmation/confirmation_page.html", context)
 
 
 
@@ -156,27 +167,43 @@ def confirmation_page(request):
     education = request.GET.get('education', 'N/A')
     country = request.GET.get('country', 'N/A')
     course = request.GET.get('course', 'N/A')
+    cgpa = request.GET.get('cgpa', 'N/A')
     
     message_text = (
-        f"Hello, I just submitted an assessment form and require counseling."
-        f"\nName: {name}"
-        f"\nPhone: {phone}"
-        f"\nEducation Level: {education}"
-        f"\nPreferred Country: {country}"
-        f"\nPreferred Course: {course}"
-    )
+            f"*{'--- 🔔 New Assessment Submission 🔔 ---'}*"
+            
+            f"\n\nHello, I just submitted an assessment form and require counseling."
+            
+            f"\n\n*{'👤 Applicant Details:'}*" 
+            f"\n  • *Name*: {name}"
+            f"\n  • *Phone*: {phone}"
+            
+            f"\n\n*{'📚 Academic Profile:'}*" 
+            f"\n  • *Education Level*: {education}"
+            f"\n  • *CGPA/Result*: {cgpa}"
+            
+            f"\n\n*{'🌎 Study Preferences:'}*"
+            f"\n  • *Preferred Country*: {country}"
+            f"\n  • *Preferred Course*: {course}"
+            f"\n\n_{'Kindly follow up with the applicant immediately.'}_" 
+        )
     
-   
     encoded_message = urllib.parse.quote(message_text)
-    
-    whatsapp_url = f"https://wa.me/{TARGET_WHATSAPP_NUMBER}?text={encoded_message}"
-    
+
+    timestamp = int(time.time())
+    whatsapp_url = f"https://wa.me/{TARGET_WHATSAPP_NUMBER}?text={encoded_message}&t={timestamp}"    
     context = {
         'name': name,
         'whatsapp_url': whatsapp_url,
     }
+    response = render(request, "components/home/confirmation/confirmation_page.html", context)
+    response['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response['Pragma'] = 'no-cache'
+    response['Expires'] = '0'
     
-    return render(request, "components/home/confirmation/confirmation_page.html", context)
+    return response
+    
+    # return render(request, "components/home/confirmation/confirmation_page.html", context)
 
 
 def submit_assessment(request):
@@ -222,6 +249,7 @@ def submit_assessment(request):
                 'phone': submission.provider_phone,
                 'education': submission.education_level,
                 'country': submission.preferred_country,
+                'cgpa': submission.cgpa,
                 'course': submission.preferred_course if submission.preferred_course else "N/A",
             }
         
