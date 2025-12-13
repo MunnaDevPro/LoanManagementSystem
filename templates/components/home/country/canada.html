@@ -140,60 +140,95 @@
             <!-- Right Image Grid with Animation -->
             <div class="relative h-[300px] md:h-[400px] lg:h-[450px] float-animation lg:mt-5">
                 <div class="grid grid-cols-2 gap-4 h-[90%]">
-                    <!-- Large Image (Top Left) -->
+                    {% for hero_image in hero_images|slice:'1' %}
                     <div data-aos="zoom-in-left" data-aos-duration="400" class="col-span-2 row-span-2 relative overflow-hidden rounded-2xl shadow-2xl image-container">
-                        <img id="img-0" src="https://images.unsplash.com/photo-1517935706615-2717063c2225?w=800&h=600&fit=crop" alt="Student with CN Tower" class="w-full h-full object-cover image-transition hover:scale-110" />
+                        <img id="img-0" src="{{ hero_image.link_url }}" alt="Student with CN Tower" class="w-full h-full object-cover image-transition hover:scale-105" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                     </div>
-
-
-                    <!-- Small Image (Top Right) -->
+                    {% empty %}
+                    <div data-aos="zoom-in-left" data-aos-duration="400" class="col-span-2 row-span-2 relative overflow-hidden rounded-2xl shadow-2xl image-container">
+                        <img id="img-0" src=" https://images.unsplash.com/photo-1517935706615-2717063c2225?w=800&h=600&fit=crop" alt="Student with CN Tower" class="w-full h-full object-cover image-transition hover:scale-105" />
+                    </div>
+                    {% endfor %} {% for hero_image in hero_images|slice:'1:2' %}
                     <div data-aos="zoom-in-left" data-aos-duration="400" class="relative overflow-hidden rounded-2xl shadow-2xl image-container">
-                        <img id="img-1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf10fTUE5-Fn50V-qC7u8tdgEfNAxOygkjKg&s" alt="Student studying" class="w-full h-full object-cover image-transition hover:scale-110" />
+                        <img id="img-1" src="{{ hero_image.link_url }}" alt="Student studying" class="w-full h-full object-cover image-transition hover:scale-105" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                     </div>
-
-                    <!-- Small Image (Bottom Right) -->
+                    {% empty %}
                     <div data-aos="zoom-in-left" data-aos-duration="400" class="relative overflow-hidden rounded-2xl shadow-2xl image-container">
-                        <img id="img-2" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=400&h=300&fit=crop" alt="Canadian flag" class="w-full h-full object-cover image-transition hover:scale-110" />
+                        <img id="img-1" src=" https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=300&fit=crop" alt="Student studying (Default)" class="w-full h-full object-cover image-transition hover:scale-105" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                     </div>
+                    {% endfor %} {% for hero_image in hero_images|slice:'2:3' %}
+                    <div data-aos="zoom-in-left" data-aos-duration="400" class="relative overflow-hidden rounded-2xl shadow-2xl image-container">
+                        <img id="img-2" src="{{ hero_image.link_url }}" alt="Canadian flag" class="w-full h-full object-cover image-transition hover:scale-105" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    </div>
+                    {% empty %}
+                    <div data-aos="zoom-in-left" data-aos-duration="400" class="relative overflow-hidden rounded-2xl shadow-2xl image-container">
+                        <img id="img-2" src=" https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=400&h=300&fit=crop" class="w-full h-full object-cover image-transition hover:scale-105" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    </div>
+                    {% endfor %}
                 </div>
 
                 <!-- Image indicator dots -->
-                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2">
+                <!-- <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2">
                     <div class="dot w-2 h-2 rounded-full bg-blue-600 transition-all duration-300"></div>
                     <div class="dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
                     <div class="dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
-                </div>
+                </div> -->
             </div>
         </div>
     </div>
 </section>
 
 <script>
-    // Image rotation data for Canada
-    const canadaImages = [
-        [
-            'https://images.unsplash.com/photo-1517935706615-2717063c2225?w=800&h=600&fit=crop',
-            'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=300&fit=crop',
-            'https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=400&h=300&fit=crop'
-        ],
-        [
-            'https://images.unsplash.com/photo-1519659528534-7fd733a832a0?w=800&h=600&fit=crop',
-            'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=400&h=300&fit=crop',
-            'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&h=300&fit=crop'
-        ],
-        [
-            'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&h=600&fit=crop',
-            'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=300&fit=crop',
-            'https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=400&h=300&fit=crop'
-        ]
-    ];
+    // Get hero images from backend
+    const heroImagesData = {
+        {
+            hero_images | safe
+        }
+    };
+
+    // Calculate how many complete sets we can make
+    const totalImages = heroImagesData.length;
+    const numberOfSets = Math.ceil(totalImages / 3);
+
+    // Group images into sets of 3
+    const imageSets = [];
+    for (let i = 0; i < numberOfSets; i++) {
+        const startIndex = i * 3;
+        const endIndex = Math.min(startIndex + 3, totalImages);
+        const set = [];
+
+        for (let j = 0; j < 3; j++) {
+            const imageIndex = startIndex + j;
+            if (imageIndex < totalImages) {
+                set.push(heroImagesData[imageIndex]);
+            } else {
+                // If we don't have enough images, use placeholder or repeat last image
+                set.push(heroImagesData[totalImages - 1]);
+            }
+        }
+        imageSets.push(set);
+    }
 
     let currentSet = 0;
+
+    // Generate dots based on number of image sets
+    const dotsContainer = document.getElementById('dots-container');
+    imageSets.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot', 'h-2', 'rounded-full', 'transition-all', 'duration-300');
+        dot.classList.add(index === 0 ? 'bg-blue-600' : 'bg-gray-300');
+        dot.classList.add(index === 0 ? 'w-8' : 'w-2');
+        dotsContainer.appendChild(dot);
+    });
+
     const dots = document.querySelectorAll('.dot');
 
+    // Function to update dots with animation
     function updateDots() {
         dots.forEach((dot, index) => {
             if (index === currentSet) {
@@ -206,20 +241,39 @@
         });
     }
 
+    // Function to rotate images with smooth transition
     function rotateImages() {
-        const nextSet = (currentSet + 1) % canadaImages.length;
+        const nextSet = (currentSet + 1) % imageSets.length;
 
         // Create smooth transition for each image
-        canadaImages[currentSet].forEach((_, index) => {
+        imageSets[currentSet].forEach((_, index) => {
             const img = document.getElementById(`img-${index}`);
+
+            if (!img) return;
 
             // Scale down and fade out
             img.style.transform = 'scale(0.95)';
             img.style.opacity = '0';
 
             setTimeout(() => {
-                // Change image source
-                img.src = canadaImages[nextSet][index];
+                // Change image source from next set
+                const nextImageData = imageSets[nextSet][index];
+                if (nextImageData) {
+                    img.src = nextImageData.image_url;
+                    img.alt = nextImageData.caption || 'Hero Image';
+
+                    // Add click handler if link_url exists
+                    const parent = img.parentElement;
+                    if (nextImageData.link_url) {
+                        parent.style.cursor = 'pointer';
+                        parent.onclick = () => {
+                            window.location.href = nextImageData.link_url;
+                        };
+                    } else {
+                        parent.style.cursor = 'default';
+                        parent.onclick = null;
+                    }
+                }
 
                 // Scale up and fade in
                 setTimeout(() => {
@@ -233,9 +287,30 @@
         updateDots();
     }
 
+    // Initialize with first set of images
+    if (imageSets.length > 0) {
+        imageSets[0].forEach((imgData, index) => {
+            const img = document.getElementById(`img-${index}`);
+            if (img && imgData) {
+                img.src = imgData.image_url;
+                img.alt = imgData.caption || 'Hero Image';
+
+                // Add click handler if link_url exists
+                if (imgData.link_url) {
+                    img.parentElement.style.cursor = 'pointer';
+                    img.parentElement.onclick = () => {
+                        window.location.href = imgData.link_url;
+                    };
+                }
+            }
+        });
+    }
+
     // Initialize dots
     updateDots();
 
-    // Rotate images every 4 seconds
-    setInterval(rotateImages, 4000);
+    // Rotate images every 4 seconds (only if there are multiple sets)
+    if (imageSets.length > 1) {
+        setInterval(rotateImages, 4000);
+    }
 </script>

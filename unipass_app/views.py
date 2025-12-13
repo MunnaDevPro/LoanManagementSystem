@@ -19,7 +19,6 @@ def get_whatsapp_number():
         return None
 
 
-
 def homepage(request):
     destination = StudyDestination.objects.all()
     frequently_question = FAQItem.objects.all()[:5]
@@ -46,11 +45,10 @@ def country_details(request, slug):
         Country_page_hero_section.objects.filter(destination=country).select_related('destination')
     )
 
-    
+
     context = {
         'country': country,
         'country_details' : country_details,
-
         'hero_images': country.hero_images.all(),
         'why_choose_us_questions': country.why_choose_us_questions.all(),
         'top_program_questions': country.top_program_questions.all(),
@@ -63,7 +61,7 @@ def country_details(request, slug):
 def success_page(request):
     success_stories = VisaSuccessStory.objects.all().order_by('-id')
 
-    success_stories = SuccessStory.objects.all()
+    success_card = SuccessStory.objects.all().order_by()
 
     stories_data = []
     for story in success_stories:
@@ -93,7 +91,9 @@ def success_page(request):
       
         'first_story': first_story, 
         
-        'all_stories_list': success_stories 
+        'all_stories_list': success_stories,
+
+        'success_card' : success_card
     }
     return render(request, "components/home/success/success_page.html",context)
 
@@ -200,6 +200,7 @@ def submit_consultation_request(request):
             print(f"Error submitting request: {e}")
             return JsonResponse({'success': False, 'message': 'An unexpected error occurred.'}, status=500)
 
+
 def confirmation_page_for_consultation(request):
     whatsapp_number = get_whatsapp_number() 
     TARGET_WHATSAPP_NUMBER = whatsapp_number
@@ -255,8 +256,6 @@ def confirmation_page_for_consultation(request):
     return response
     
     # return render(request, "components/home/confirmation/confirmation_page.html", context)
-
-
 
 
 def confirmation_page(request):
@@ -362,3 +361,8 @@ def submit_assessment(request):
 
 
     return render(request, "components/home/free_assessment/free_assessment.html")
+
+
+def term_and_condition(request):
+    return render(request, 'components/home/terms_condition/term_and_condition_page.html')
+# 
