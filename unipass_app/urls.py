@@ -12,7 +12,7 @@ urlpatterns = [
 
     path('confirmation/', confirmation_page, name="confirmation_page"),
 
-    path('confirmation/', confirmation_page_for_consultation, name="confirmation_page_for_consultation")
+    path('confirmation-consultation/', confirmation_page_for_consultation, name="confirmation_page_for_consultation")
 
 
     

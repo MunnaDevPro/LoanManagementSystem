@@ -8,10 +8,17 @@ import urllib.parse
 from django.urls import reverse
 import time
 
-from unipass_app.models import WhatsappContact
+from unipass_app.models import SuccessStory, VisaSuccessStory,OfficeLocation, WhatsappContact, ContactDetails, SocialMediaLink, CommunitySection
 
-whatsapp_number = WhatsappContact.objects.first()
-TARGET_WHATSAPP_NUMBER = f"{whatsapp_number.unipass_phone_number}"
+
+def get_whatsapp_number():
+    try:
+        contact = WhatsappContact.objects.first()
+        return contact.unipass_phone_number if contact else None
+    except Exception:
+        return None
+
+
 
 def homepage(request):
     destination = StudyDestination.objects.all()
@@ -54,12 +61,90 @@ def country_details(request, slug):
 
 
 def success_page(request):
-    return render(request, "components/home/success/success_page.html")
+    success_stories = VisaSuccessStory.objects.all().order_by('-id')
+
+    success_stories = SuccessStory.objects.all()
+
+    stories_data = []
+    for story in success_stories:
+        stories_data.append({
+            'id': story.id,
+            'name': story.student_name,
+            'status': story.get_visa_status_display(), 
+            'raw_status': story.visa_status, 
+            'flag': story.flag_emoji,
+            'university': story.university_name,
+            'course': story.course_name,
+            'duration': story.course_duration,
+            'app_date': story.application_date,
+            'visa_date': story.visa_approval_date,
+            'image_url': story.image.url if story.image else '', 
+            'testimonial': story.testimonial_quote,
+            'badge_color': story.badge_color,
+        })
+    
+    stories_json = json.dumps(stories_data)
+    
+    first_story = stories_data[0] if stories_data else None
+
+    context = {
+        'stories_json_data': stories_json,
+        
+      
+        'first_story': first_story, 
+        
+        'all_stories_list': success_stories 
+    }
+    return render(request, "components/home/success/success_page.html",context)
 
 
 
 def contact(request):
-    return render(request, "components/home/contact/contact.html")
+    contact_detail = ContactDetails.objects.all().first()
+    join_community = CommunitySection.objects.all().first()
+    office_location = OfficeLocation.objects.all().first()
+    
+    context = {
+        'contact_detail': contact_detail,
+        'header_title': contact_detail.header_title if contact_detail else None,
+        'header_description': contact_detail.header_description if contact_detail else None,
+
+        'email': contact_detail.email_address if contact_detail else None,
+        'email_tagline': contact_detail.email_tagline if contact_detail else None,
+
+        'mobile_num': contact_detail.phone_number if contact_detail else None,
+        'mobile_tagline': contact_detail.phone_tagline if contact_detail else None,
+
+        'office_name': contact_detail.office_name,
+        'office_address':contact_detail.office_address,
+
+        'live_chat': contact_detail.live_chat_availability,
+
+
+        'join_community_title':join_community.title,
+        'join_community_subtext':join_community.subtext,
+        'join_community_follow_text':join_community.follow_text,
+        'join_community_image': join_community.image.url,
+
+
+        'office_title': office_location.office_address,
+        'office_location': office_location.map_iframe_url
+
+
+    }
+
+
+    social_links = SocialMediaLink.objects.filter(is_active=True)
+    
+    social_context = {}
+    
+    for link in social_links:
+        key_name = f"{link.platform}_url" 
+        social_context[key_name] = link.url
+
+    context.update(social_context)
+
+    return render(request, "components/home/contact/contact.html", context)
 
 
 
@@ -116,6 +201,10 @@ def submit_consultation_request(request):
             return JsonResponse({'success': False, 'message': 'An unexpected error occurred.'}, status=500)
 
 def confirmation_page_for_consultation(request):
+    whatsapp_number = get_whatsapp_number() 
+    TARGET_WHATSAPP_NUMBER = whatsapp_number
+
+
     name = request.GET.get('full_name', 'Applicant')
     phone_number = request.GET.get('phone_number', 'N/A')
     email = request.GET.get('email', 'N/A')
@@ -126,22 +215,31 @@ def confirmation_page_for_consultation(request):
 
     
     message_text_for_consulation = (
-        f"Hello, I just submitted a Consultation form and require counseling."
-        f"\nName: {name}"
-        f"\nPhone: {phone_number}"
-        f"\nEmail: {email}"
-        f"\nEducation Level: {study_level}"
-        f"\nPreferred Country: {preferred_country}"
-        f"\nIntake Year: {intake_year}"
-        f"\nAdditional Info: {additional_info}" 
-    )
+    f"*{'--- 📞 New Consultation Request 📞 ---'}*"
+    
+    f"\n\nHello, I just submitted a consultation form and require guidance."
+    
+    f"\n\n*{'👤 Applicant Details:'}*" 
+    f"\n  • *Name*: {name}"
+    f"\n  • *Phone*: {phone_number}"
+    f"\n  • *Email*: {email}"
+    
+    f"\n\n*{'📚 Consultation Details:'}*" 
+    f"\n  • *Education Level*: {study_level}"
+    f"\n  • *Preferred Country*: {preferred_country}"
+    f"\n  • *Intake Year*: {intake_year}"
+    
+    f"\n\n*{'📝 Additional Information:'}*" 
+    f"\n  • {additional_info}"
+    
+    f"\n\n_{'Kindly follow up with the applicant immediately for consultation.'}_"
+)
    
     encoded_message_forconsultation = urllib.parse.quote(message_text_for_consulation)
 
     timestamp = int(time.time()) 
     whatsapp_url = f"https://wa.me/{TARGET_WHATSAPP_NUMBER}?text={encoded_message_forconsultation}&t={timestamp}"
     
-    # whatsapp_url = f"https://wa.me/{TARGET_WHATSAPP_NUMBER}?text={encoded_message_forconsultation}"
     
     context = {
         'name': name,
@@ -162,6 +260,10 @@ def confirmation_page_for_consultation(request):
 
 
 def confirmation_page(request):
+    whatsapp_number = get_whatsapp_number() 
+    
+    TARGET_WHATSAPP_NUMBER = whatsapp_number
+
     name = request.GET.get('name', 'Applicant')
     phone = request.GET.get('phone', 'N/A')
     education = request.GET.get('education', 'N/A')

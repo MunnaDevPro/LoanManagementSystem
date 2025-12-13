@@ -7,10 +7,10 @@
             <!-- Header -->
             <div class="text-center mb-12 pt-8">
                 <h2 class="text-3xl font-bold text-gray-600 sm:text-4xl mb-3">
-                    Contact & Support
+                    {{ header_title }}
                 </h2>
                 <p class="text-base text-gray-600 max-w-3xl mx-auto">
-                    Interested in becoming a partner, or learning more about study abroad? We're here to help. Our expert support team can help answer all of your questions.
+                    {{ header_description }}
                 </p>
             </div>
 
@@ -25,9 +25,9 @@
                     </svg>
                     <h3 class="text-lg font-semibold text-gray-700 mb-2">Email Support</h3>
                     <a href="mailto:unipass@gmail.com" class="text-base font-semibold text-blue-500 hover:text-blue-600 transition block mb-2">
-                        unipass@gmail.com
+                        {{ email }}
                     </a>
-                    <p class="text-sm text-gray-500">Please email us with your inquiries</p>
+                    <p class="text-sm text-gray-500">{{ email_tagline }}</p>
                 </div>
 
                 <!-- Live Chat Card -->
@@ -38,7 +38,7 @@
                     </svg>
                     <h3 class="text-lg font-semibold text-gray-700 mb-2">Live Chat</h3>
                     <p class="text-sm text-gray-600 mb-1">(for registered users only)</p>
-                    <p class="text-sm text-gray-500">Available 24/7</p>
+                    <p class="text-sm text-gray-500">{{ live_chat }}7</p>
                 </div>
 
                 <!-- Phone Card -->
@@ -48,9 +48,9 @@
                     </svg>
                     <h3 class="text-lg font-semibold text-gray-700 mb-2">Phone</h3>
                     <a href="tel:01886858272" class="text-base font-semibold text-blue-500 hover:text-blue-600 transition block mb-2">
-                        01886-858272
+                        {{ mobile_num }}
                     </a>
-                    <p class="text-sm text-gray-500">Call us with your inquiries</p>
+                    <p class="text-sm text-gray-500">{{ mobile_tagline }}</p>
                 </div>
 
                 <!-- Location Card -->
@@ -59,9 +59,9 @@
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                         <circle cx="12" cy="10" r="3"/>
                     </svg>
-                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Dhaka Office</h3>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">{{ Office }}</h3>
                     <p class="text-sm text-gray-600">
-                        Good Luck Center, 151/7 (5th Floor)<br/> Panthapath Signal, Green Rd<br/> Dhaka, Bangladesh
+                        {{ office_address }}
                     </p>
                 </div>
             </div>
@@ -74,10 +74,9 @@
 
             <!-- Map Section -->
             <div class="pb-10 pt-10">
-                <h3 class="text-2xl font-bold text-gray-600 mb-4"><i class="fa-solid fa-location-dot text-gray-600"></i>Our Office Location</h3>
+                <h3 class="text-2xl font-bold text-gray-600 mb-4"><i class="fa-solid fa-location-dot text-gray-600"></i>{{ office_title }}</h3>
                 <div class="rounded-2xl overflow-hidden shadow-md border border-gray-200">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3651.9078959159383!2d90.3842342239891!3d23.7506636387688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sGood%20luck%20center%2C%20151%2F7%20(5th%20Floor%20Panthapath%20Signal%2C%20Green%20Rd%2C%20Dhaka%2C%20Bangladesh!5e0!3m2!1sen!2sbd!4v1765191625167!5m2!1sen!2sbd"
-                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe src="{{ office_location }}" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
 

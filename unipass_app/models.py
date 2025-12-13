@@ -311,21 +311,17 @@ class VisaSuccessStory(models.Model):
         ('blue', 'Blue (Other/PR)'),
     ]
 
-    # Student Details
     student_name = models.CharField("Student Name & Origin", max_length=100)
     visa_status = models.CharField("Visa Status", max_length=50, choices=STATUS_CHOICES, default='APPROVED')
-    flag_emoji = models.CharField("Country Flag Emoji", max_length=10) # e.g., 🇦🇺
+    flag_emoji = models.CharField("Country Flag Emoji", max_length=10) 
     
-    # University & Course Details
     university_name = models.CharField("University Name", max_length=200)
     course_name = models.CharField("Course Name", max_length=200)
     course_duration = models.CharField("Course Duration", max_length=50) 
     
-    # Timeline
     application_date = models.CharField("Application Date", max_length=50) 
     visa_approval_date = models.CharField("Visa Approval/Latest Date", max_length=50) 
     
-    # Carousel/Media Content
     image = models.ImageField("Success Story Image", upload_to='visa_story_images/')
     testimonial_quote = models.TextField("Testimonial Quote", max_length=300)
     badge_color = models.CharField("Badge Color", max_length=10, choices=BADGE_COLORS, default='green')
@@ -692,6 +688,7 @@ class OfficeLocation(models.Model):
     map_iframe_url = models.URLField(
         max_length=500,
         verbose_name="Google Maps Iframe URL",
+        blank=True, null=True
     )
     
     office_address = models.CharField(
@@ -716,6 +713,8 @@ class WhatsappContact(models.Model):
         verbose_name="Official WhatsApp Number (with country code)",
         help_text="Enter the number in international format,"
     )
+
+    created_at = models.DateTimeField(auto_now_add=True, blank=True, null=True)
 
     class Meta:
         verbose_name = "WhatsApp Contact Setting"
