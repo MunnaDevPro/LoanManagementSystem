@@ -13,8 +13,8 @@
                 </p>
             </div>
 
-            <form action="#" method="GET" class="flex flex-col lg:flex-row gap-4 items-stretch">
-
+            <form action="{% url 'redirect_to_destination' %}" method="GET" class="flex flex-col lg:flex-row gap-4 items-stretch">
+                {% csrf_token %}
                 <div class="flex-grow">
                     <label for="study-field" class="sr-only">What would you like to study?</label>
                     <div class="relative group">
@@ -35,16 +35,14 @@
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fa-solid fa-earth-europe text-gray-400 group-focus-within:text-[var(--unipass-logo-color)] transition"></i>
                         </div>
-                        <select id="country-select" name="country" class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl text-base shadow-sm appearance-none cursor-pointer
+                        <select id="country-select" name="country_slug" class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl text-base shadow-sm appearance-none cursor-pointer
                                 focus:ring-2 focus:ring-[var(--unipass-logo-color)] focus:border-[var(--unipass-logo-color)] 
                                 transition duration-200 text-gray-600 font-medium" required>
                             <option value="" disabled selected class="text-gray-400">Select Country</option>
-                            <option value="germany">Germany</option>
-                            <option value="canada">Canada</option>
-                            <option value="australia">Australia</option>
-                            <option value="usa">USA</option>
-                            <option value="uk">UK</option>
-                            <option value="malta">Malta</option>
+                            {% for destination in destinations %}
+                            <option value="{{ destination.title|lower }}">{{ destination.title }}</option>
+                            {% endfor %}
+                         
                         </select>
                         <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                             <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

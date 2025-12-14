@@ -24,6 +24,10 @@ class StudyDestination(models.Model):
         upload_to='destination_images/',
         verbose_name="Background Image",
     )
+    logo = models.TextField(
+        blank=True, null=True,
+
+    )
     link_url = models.URLField(
         max_length=200,
         blank=True,
@@ -722,4 +726,44 @@ class WhatsappContact(models.Model):
 
     def __str__(self):
         return self.unipass_phone_number
+
+
+
+class Footer_data(models.Model):
+    address = models.CharField(max_length=500)
+    email = models.CharField(max_length=100)
+    phone = models.CharField(max_length=100)
+    year = models.CharField(max_length=10, blank=True, null=True)
+    company_name = models.CharField(max_length=100, blank=True, null=True)
+    company_name_url = models.CharField(max_length=100, blank=True, null=True)
+
+
+
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "footer Contact Setting"
+        verbose_name_plural = "footer Contact Settings"
+
+    def __str__(self):
+        return f"{self.email} {self.phone}"
+    
+
+
+class ratting_star(models.Model):
+    student_helped = models.CharField(max_length=100)
+    global_program = models.CharField(max_length=100)
+    institution_global = models.CharField(max_length=100)
+    nationalities = models.CharField(max_length=100)
+    experience = models.CharField(max_length=100)
+
+    class Meta:
+        verbose_name = "unipass overrall ratting"
+        verbose_name_plural = "unipass overall rattings"
+
+    def __str__(self):
+        return f"unipass overall"
+    
+
 

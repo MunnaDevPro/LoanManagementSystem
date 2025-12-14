@@ -78,6 +78,13 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+
+                "unipass_app.context_processors.all_destination",
+                "unipass_app.context_processors.footer_data",
+                "unipass_app.context_processors.footer_left_section_info",
+                
+
+                
        
             ],
         },

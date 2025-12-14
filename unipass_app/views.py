@@ -8,7 +8,7 @@ import urllib.parse
 from django.urls import reverse
 import time
 
-from unipass_app.models import SuccessStory, VisaSuccessStory,OfficeLocation, WhatsappContact, ContactDetails, SocialMediaLink, CommunitySection
+from unipass_app.models import ratting_star,SuccessStory, VisaSuccessStory,OfficeLocation, WhatsappContact, ContactDetails, SocialMediaLink, CommunitySection
 
 
 def get_whatsapp_number():
@@ -20,11 +20,14 @@ def get_whatsapp_number():
 
 
 def homepage(request):
+    ratting = ratting_star.objects.all().first()
     destination = StudyDestination.objects.all()
     frequently_question = FAQItem.objects.all()[:5]
     context = {
         'destinations' : destination,
-        'frequently_question':frequently_question
+        'frequently_question':frequently_question,
+        'ratting':ratting,
+        
     }
     return render(request, "components/home/homepage.html", context)
 
@@ -46,13 +49,24 @@ def country_details(request, slug):
     )
 
 
+    why_choose_us_questions = list(country.why_choose_us_questions.all())
+
+    total_length = len(why_choose_us_questions)
+    half_point = (total_length + 1) // 2 
+
+    left_column = why_choose_us_questions[:half_point]
+    right_column = why_choose_us_questions[half_point:]
+
+
     context = {
         'country': country,
         'country_details' : country_details,
         'hero_images': country.hero_images.all(),
-        'why_choose_us_questions': country.why_choose_us_questions.all(),
         'top_program_questions': country.top_program_questions.all(),
         'popular_universities': country.popular_universities.all(),
+        'half_point_question_lenght' : half_point,
+        'left_column_questions': left_column,
+        'right_column_questions': right_column,
     }
 
     return render(request, "components/home/country/country_page.html", context)
@@ -365,4 +379,13 @@ def submit_assessment(request):
 
 def term_and_condition(request):
     return render(request, 'components/home/terms_condition/term_and_condition_page.html')
-# 
+
+
+def redirect_to_destination_view(request):
+    if request.method == 'GET':
+        country_slug = request.GET.get('country_slug')
+        
+        if country_slug:
+         
+            return redirect(reverse('country_details', kwargs={'slug': country_slug}))
+    return redirect('homepage')

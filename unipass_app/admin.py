@@ -12,6 +12,7 @@ from .models import (
     top_programms_question,
     popular_university,
     FAQItem,
+    Footer_data,ratting_star
 )
 
 
@@ -59,7 +60,7 @@ class PopularUniversityInline(admin.TabularInline):
 
 @admin.register(StudyDestination)
 class StudyDestinationAdmin(admin.ModelAdmin):
-    list_display = ['title', 'slug', 'is_published']
+    list_display = ['title', 'slug', 'is_published',]
     list_filter = ['is_published']
     search_fields = ['title','slug']
     inlines = [
@@ -367,3 +368,8 @@ class WhatsappContactAdmin(admin.ModelAdmin):
         }),
     )
     
+
+
+admin.site.register(Footer_data)
+
+admin.site.register(ratting_star)

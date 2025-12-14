@@ -9,35 +9,24 @@
 
     <!-- Primary Meta Tags -->
     <title>
-        {% block title %}
-        Unipass || Know The Current Situation
-        {% endblock title %}
+        {% block title %} Unipass || Know The Current Situation {% endblock title %}
     </title>
     {% comment %} {% tailwind_css %} {% endcomment %}
-    <meta name="description"
-        content="{% block meta_description %}Discover a wide range of high-quality products at unbeatable prices. Your one-stop shop for electronics, fashion, and more.{% endblock meta_description %}" />
+    <meta name="description" content="{% block meta_description %}Discover a wide range of high-quality products at unbeatable prices. Your one-stop shop for electronics, fashion, and more.{% endblock meta_description %}" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ request.build_absolute_uri }}" />
-    <meta property="og:title"
-        content="{% block og_title %}{% block title_for_socials %}{{ self.title }}{% endblock %}{% endblock %}" />
-    <meta property="og:description"
-        content="{% block og_description %}{% block description_for_socials %}{{ self.meta_description }}{% endblock %}{% endblock %}" />
-    {% comment %}
-    <meta property="og:image"
-        content="{% block og_image %}{% static 'images/default_og_image.png' %}{% endblock og_image %}" />
-    {% endcomment %}
+    <meta property="og:title" content="{% block og_title %}{% block title_for_socials %}{{ self.title }}{% endblock %}{% endblock %}" />
+    <meta property="og:description" content="{% block og_description %}{% block description_for_socials %}{{ self.meta_description }}{% endblock %}{% endblock %}" /> {% comment %}
+    <meta property="og:image" content="{% block og_image %}{% static 'images/default_og_image.png' %}{% endblock og_image %}" /> {% endcomment %}
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="{{ request.build_absolute_uri }}" />
-    <meta property="twitter:title"
-        content="{% block twitter_title %}{% block title_for_socials_twitter %}{{ self.og_title }}{% endblock %}{% endblock %}" />
-    <meta property="twitter:description"
-        content="{% block twitter_description %}{% block description_for_socials_twitter %}{{ self.og_description }}{% endblock %}{% endblock %}" />
-    <meta property="twitter:image"
-        content="{% block twitter_image %}{% block og_image_twitter %}{{ self.og_image }}{% endblock %}{% endblock %}" />
+    <meta property="twitter:title" content="{% block twitter_title %}{% block title_for_socials_twitter %}{{ self.og_title }}{% endblock %}{% endblock %}" />
+    <meta property="twitter:description" content="{% block twitter_description %}{% block description_for_socials_twitter %}{{ self.og_description }}{% endblock %}{% endblock %}" />
+    <meta property="twitter:image" content="{% block twitter_image %}{% block og_image_twitter %}{{ self.og_image }}{% endblock %}{% endblock %}" />
 
     <!-- HTMX CSRF -->
     {% csrf_token %}
@@ -53,9 +42,8 @@
 
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer"
+    />
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
@@ -69,30 +57,208 @@
 
     <!-- DaisyUI Play CDN -->
 
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-
-    {% comment %} cloudflare {% endcomment %}
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" /> {% comment %} cloudflare {% endcomment %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Poppins Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    {% block extra_head %} {% endblock extra_head %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"
+    /> {% block extra_head %} {% endblock extra_head %}
 
     <style>
-        :root {
+         :root {
             --unipass-logo-color: #1d4ed8;
             --unipass-text-color: #1f2937;
         }
-
+        
         html,
         body {
             overflow-x: hidden;
+        }
+    </style>
+
+
+
+    <!-- for loading section -->
+
+    <style>
+        /* Page Loader Styles - base.html er <head> e add koro ba external CSS e */
+        
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .page-loader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-content {
+            text-align: center;
+        }
+        
+        .spinner-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+        }
+        
+        .spinner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .spinner-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid transparent;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+        }
+        
+        .spinner-ring:nth-child(1) {
+            border-top-color: #ffffff;
+            animation-duration: 1.5s;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .spinner-ring:nth-child(2) {
+            border-right-color: rgba(255, 255, 255, 0.7);
+            animation-duration: 2s;
+            animation-direction: reverse;
+            width: 80%;
+            height: 80%;
+        }
+        
+        .spinner-ring:nth-child(3) {
+            border-bottom-color: rgba(255, 255, 255, 0.5);
+            animation-duration: 2.5s;
+            width: 60%;
+            height: 60%;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .graduation-cap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            color: #ffffff;
+            animation: float 2s ease-in-out infinite;
+            filter: drop-shadow(0 5px 15px rgba(255, 255, 255, 0.3));
+        }
+        
+        .graduation-cap svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translate(-50%, -50%) translateY(0px);
+            }
+            50% {
+                transform: translate(-50%, -50%) translateY(-10px);
+            }
+        }
+        
+        .loading-text-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .loading-text {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dots {
+            display: flex;
+            gap: 5px;
+            align-items: flex-end;
+            padding-bottom: 5px;
+        }
+        
+        .dots span {
+            width: 8px;
+            height: 8px;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: bounce 1.4s ease-in-out infinite;
+        }
+        
+        .dots span:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes bounce {
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-15px);
+            }
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .spinner-container {
+                width: 120px;
+                height: 120px;
+            }
+            .graduation-cap {
+                width: 40px;
+                height: 40px;
+            }
+            .loading-text {
+                font-size: 24px;
+            }
         }
     </style>
 
@@ -100,14 +266,39 @@
 
 <body class="font-inter leading-normal tracking-normal bg-white">
 
+    <!-- loading indecator -->
+    <!-- Page Loader HTML - base.html er <body> tag er pore add koro -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-content">
+            <div class="spinner-container">
+                <div class="spinner">
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                    <div class="graduation-cap text-center">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3ZM18.82 9L12 12.72L5.18 9L12 5.28L18.82 9ZM19 13.09L12 17L5 13.09V12.09L12 16L19 12.09V13.09Z" fill="currentColor"/>
+          </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="loading-text-container">
+                <h3 class="loading-text">Loading</h3>
+                <div class="dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {% include 'include/navbar.html' %}
 
     <!-- Main Content -->
     <main id="container" class="container mx-auto flex-grow min-h-[calc(100vh-128px)] py-6 bg-white">
 
-        {% block content %}
-
-        {% endblock content %}
+        {% block content %} {% endblock content %}
 
     </main>
 
@@ -124,6 +315,38 @@
 
     <!-- Script js -->
     <script src="{% static 'js/script.js' %}"></script>
+
+
+
+    <!-- for loading section -->
+    <script>
+        // Page Loader Script - base.html er sheshe <body> tag er age add koro
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('pageLoader');
+            setTimeout(function() {
+                loader.classList.add('loaded');
+                // Loader completely remove korar jonno (optional)
+                setTimeout(function() {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 500); // 500ms wait korbe page load howar por
+        });
+
+        // Jodi kono AJAX request thake, tahole loader show korar jonno
+        function showLoader() {
+            const loader = document.getElementById('pageLoader');
+            loader.style.display = 'flex';
+            loader.classList.remove('loaded');
+        }
+
+        function hideLoader() {
+            const loader = document.getElementById('pageLoader');
+            loader.classList.add('loaded');
+            setTimeout(function() {
+                loader.style.display = 'none';
+            }, 500);
+        }
+    </script>
 
     <script>
         AOS.init();

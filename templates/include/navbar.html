@@ -261,7 +261,7 @@
                 <div class="dropdown">
                     <a href="#" class="nav-link flex items-center gap-1">
                         Services
-                   
+
                     </a>
 
 
@@ -277,27 +277,14 @@
                     </a>
 
                     <!-- Dropdown Menu -->
+                    <!-- Dropdown Menu -->
                     <div class="dropdown-menu ">
-
-                        <a href="{% url 'country_details' 'canada' %}" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
-                            <svg width="24" height="16" viewBox="0 0 600 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleCanada" class="flex-shrink-0 rounded shadow-sm">
-                                <title id="flagTitleCanada">Flag of Canada</title>
-
-                                <rect width="150" height="300" fill="#ff0000" />
-
-                                <rect x="150" width="300" height="300" fill="#ffffff" />
-
-                                <rect x="450" width="150" height="300" fill="#ff0000" />
-
-                                <path fill="#ff0000"
-                                    d="M300.003 129.5L255.454 114.735L265.485 143.5L251.107 141.22L282.809 157.903L275.69 173.5L287.5 170.5L299.886 186.297L311.97 170.5L323.82 173.5L316.634 157.903L348.513 141.22L334.025 143.5L344.02 114.735L300.003 129.5Z"
-                                    transform="scale(1.2) translate(-30, 20)" />
-                            </svg>
-
-                            <span>Canada</span>
-                        </a>
-                        <a href="{% url 'country_details' 'usa' %}" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
-                            <svg width="24" height="13" viewBox="0 0 1900 1000" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleUSA" class="flex-shrink-0 rounded shadow-sm">
+                        {% for destination in destinations %}
+                        <a href="{% url 'country_details' slug=destination.slug %}" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
+                            {% if destination.title|lower == 'usa' %}
+                            <svg width="24" height="13" viewBox="0 0 1900 1000" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleUSA"
+                                class="flex-shrink-0 rounded shadow-sm">
                                 <title id="flagTitleUSA">Flag of the United States of America</title>
 
                                 <rect width="1900" height="1000" fill="#ffffff" />
@@ -337,11 +324,39 @@
 
                                 </g>
                             </svg>
+                            {% elif destination.title|lower == 'canada' %}
+                            <svg width="24" height="16" viewBox="0 0 600 300" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleCanada"
+                                class="flex-shrink-0 rounded shadow-sm">
+                                <title id="flagTitleCanada">Flag of Canada</title>
 
-                            <span>USA</span>
-                        </a>
-                        <a href="{% url 'country_details' 'uk' %}" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
-                            <svg width="24" height="12" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleUK" class="flex-shrink-0 rounded shadow-sm">
+                                <rect width="150" height="300" fill="#ff0000" />
+
+                                <rect x="150" width="300" height="300" fill="#ffffff" />
+
+                                <rect x="450" width="150" height="300" fill="#ff0000" />
+
+                                <path fill="#ff0000"
+                                    d="M300.003 129.5L255.454 114.735L265.485 143.5L251.107 141.22L282.809 157.903L275.69 173.5L287.5 170.5L299.886 186.297L311.97 170.5L323.82 173.5L316.634 157.903L348.513 141.22L334.025 143.5L344.02 114.735L300.003 129.5Z"
+                                    transform="scale(1.2) translate(-30, 20)" />
+                            </svg>
+
+                            {% elif destination.title|lower == 'ireland' %}
+    <svg width="24" height="12" viewBox="0 0 600 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+        aria-labelledby="flagTitleIreland" class="flex-shrink-0 rounded shadow-sm">
+        <title id="flagTitleIreland">Flag of Ireland</title>
+
+        <rect width="200" height="300" fill="#009A49" />
+
+        <rect x="200" width="200" height="300" fill="#FFFFFF" />
+
+        <rect x="400" width="200" height="300" fill="#FF7900" />
+    </svg>
+
+                            {% elif destination.title|lower == 'uk' %}
+                            <svg width="24" height="12" viewBox="0 0 1000 500" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleUK"
+                                class="flex-shrink-0 rounded shadow-sm">
                                 <title id="flagTitleUK">Flag of the United Kingdom - Union Jack</title>
 
                                 <rect width="1000" height="500" fill="#012169" />
@@ -361,11 +376,10 @@
                                 <rect y="200" width="1000" height="100" fill="#C8102E" />
 
                             </svg>
-
-                            <span>UK</span>
-                        </a>
-                        <a href="{% url 'country_details' 'australia' %}" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
-                            <svg width="24" height="12" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleAustralia" class="flex-shrink-0 rounded shadow-sm">
+                            {% elif destination.title|lower == 'australia' %}
+                            <svg width="24" height="14" viewBox="0 0 1000 500" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleAustralia"
+                                class="flex-shrink-0 rounded shadow-sm">
                                 <title id="flagTitleAustralia">Flag of Australia</title>
 
                                 <rect width="1000" height="500" fill="#00008b" />
@@ -413,11 +427,10 @@
                                     transform="scale(1.2) translate(100, 100)" />
 
                             </svg>
-
-                            <span>Australia</span>
-                        </a>
-                        <a href="{% url 'country_details' 'germany' %}" class="dropdown-item flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition duration-150">
-                            <svg width="25" height="15" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleGermany" class="flex-shrink-0 rounded shadow-sm">
+                            {% elif destination.title|lower == 'germany' %}
+                            <svg width="25" height="15" viewBox="0 0 500 300" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flagTitleGermany"
+                                class="flex-shrink-0 rounded shadow-sm">
                                 <title id="flagTitleGermany">Flag of Germany</title>
 
                                 <rect width="500" height="100" fill="#000000" />
@@ -427,9 +440,19 @@
                                 <rect y="200" width="500" height="100" fill="#ffcc00" />
 
                             </svg>
+                            {% else %}
+                            <svg width="24" height="16" viewBox="0 0 24 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0 rounded shadow-sm">
+                                <title id="defaultFlagTitle">Default Placeholder Flag</title>
+                                <rect width="24" height="16" fill="#D3D3D3" />
+                                <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" font-size="12"
+                                    fill="#888888">?</text>
+                            </svg>
+                            {% endif %}
 
-                            <span>Germany</span>
-                        </a>
+                            <span>{{ destination.title }}</span>
+                        </a> {% endfor %}
+
 
                     </div>
                 </div>
@@ -707,151 +730,157 @@
 
 
     <!-- Modal Overlay -->
-    <div id="modalOverlay " class="modal-overlay fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center p-4 pt-24 pb-8 " style="z-index: 9999; ">
-        <div class="modal-container bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl ">
+    <div id="modalOverlay" class="modal-overlay fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center p-4 pt-24 pb-8" style="z-index: 9999;">
+        <div class="modal-container bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl">
 
             <!-- Close Button -->
-            <button id="closeModalBtn " class="close-btn absolute top-5 right-5 w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center z-10 ">
-                <svg class="w-5 h-5 text-gray-700 " fill="none " stroke="currentColor " viewBox="0 0 24 24 ">
-                    <path stroke-linecap="round " stroke-linejoin="round " stroke-width="2 " d="M6 18L18 6M6 6l12 12 "></path>
+            <button id="closeModalBtn" class="close-btn absolute top-5 right-5 w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center z-10">
+                <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </button>
 
             <!-- Modal Header -->
-            <div class="bg-[var(--unipass-logo-color)] text-center text-gray-400 px-8 py-6 rounded-t-2xl pr-16 ">
-                <h2 class="text-3xl font-bold mb-2 text-gray-100 ">Free Consultation</h2>
-                <p class="opacity-90 text-gray-100 ">Fill out the form below and our experts will contact you within 24 hours</p>
+            <div class="bg-blue-600 text-center text-gray-400 px-8 py-6 rounded-t-2xl pr-16">
+                <h2 class="text-3xl font-bold mb-2 text-gray-100">Free Consultation</h2>
+                <p class="opacity-90 text-gray-100">Fill out the form below and our experts will contact you within 24 hours</p>
             </div>
 
             <!-- Modal Body -->
-            <div class="p-8 ">
+            <div class="p-8">
 
-                <form id="consultationForm " action="{% url 'submit_consultation' %} " method="post ">
+                <form id="consultationForm" action="{% url 'submit_consultation' %}" method="post">
                     {% csrf_token %}
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 ">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
-                            <label for="full_name " class="block text-gray-700 font-medium mb-2 ">
-                                Full Name <span class="text-red-500 ">*</span>
+                            <label for="fullName" class="block text-gray-700 font-medium mb-2">
+                                Full Name <span class="text-red-500">*</span>
                             </label>
-                            <input type="text " name="full_name " id="fullName " required placeholder="Enter your full name " class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none
-                        transition-all ">
+                            <input type="text" name="full_name" id="fullName" required placeholder="Enter your full name" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
                         </div>
                         <div>
-                            <label for="email " class="block text-gray-700 font-medium mb-2 ">
-                                Email Address <span class="text-red-500 ">*</span>
+                            <label for="email" class="block text-gray-700 font-medium mb-2">
+                                Email Address <span class="text-red-500">*</span>
                             </label>
-                            <input type="email " name="email " id="email " required placeholder="your.email@example.com " class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none
-                        transition-all ">
+                            <input type="email" name="email" id="email" required placeholder="your.email@example.com" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 ">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
-                            <label for="phone " class="block text-gray-700 font-medium mb-2 ">
-                                Phone Number <span class="text-red-500 ">*</span>
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">
+                                Phone Number <span class="text-red-500">*</span>
                             </label>
-                            <input type="tel " name="phone_number " id="phone " required placeholder="+880 1XXX-XXXXXX " class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none
-                        transition-all ">
+                            <input type="tel" name="phone_number" id="phone" required placeholder="+880 1XXX-XXXXXX" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all">
                         </div>
                         <div>
-                            <label for="country " class="block text-gray-700 font-medium mb-2 ">
-                                Preferred Study Destination <span class="text-red-500 ">*</span>
+                            <label for="country" class="block text-gray-700 font-medium mb-2">
+                                Preferred Study Destination <span class="text-red-500">*</span>
                             </label>
-                            <select id="country " name="preferred_country " required class=" w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white ">
-                                <option value=" ">Select a country</option>
-                                <option value="usa ">United States</option>
-                                <option value="uk ">United Kingdom</option>
-                                <option value="canada ">Canada</option>
-                                <option value="australia ">Australia</option>
-                                <option value="germany ">Germany</option>
-                                <option value="france ">France</option>
-                                <option value="netherlands ">Netherlands</option>
-                                <option value="malaysia ">Malaysia</option>
-                                <option value="other "> Other</option>
+                            <select id="country" name="preferred_country" required class="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white">
+                                <option value="">Select a country</option>
+                                <option value="usa">United States</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="canada">Canada</option>
+                                <option value="australia">Australia</option>
+                                <option value="germany">Germany</option>
+                                <option value="france">France</option>
+                                <option value="netherlands">Netherlands</option>
+                                <option value="malaysia">Malaysia</option>
+                                <option value="other">Other</option>
                             </select>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 ">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
-                            <label for="studyLevel " class="block text-gray-700 font-medium mb-2 ">
-                                Study Level <span class="text-red-500 ">*</span>
+                            <label for="studyLevel" class="block text-gray-700 font-medium mb-2">
+                                Study Level <span class="text-red-500">*</span>
                             </label>
-                            <select id="studyLevel " name="study_level " required class=" w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white ">
-                                <option value=" ">Select study level</option>
-                                <option value="bachelor "> Bachelor's Degree</option>
-                                <option value="master "> Master's Degree</option>
-                                <option value="phd ">PhD</option>
-                                <option value="diploma "> Diploma</option>
-                                <option value="language ">Language Course</option>
+                            <select id="studyLevel" name="study_level" required class="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white">
+                                <option value="">Select study level</option>
+                                <option value="bachelor">Bachelor's Degree</option>
+                                <option value="master">Master's Degree</option>
+                                <option value="phd">PhD</option>
+                                <option value="diploma">Diploma</option>
+                                <option value="language">Language Course</option>
                             </select>
                         </div>
                         <div>
-                            <label for="intakeYear " class="block text-gray-700 font-medium mb-2 ">
-                                Preferred Intake Year <span class="text-red-500 ">*</span>
+                            <label for="intakeYear" class="block text-gray-700 font-medium mb-2">
+                                Preferred Intake Year <span class="text-red-500">*</span>
                             </label>
-                            <select id="intakeYear " name="intake_year " required class=" w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white ">
-                                <option value=" ">Select year</option>
-                                <option value="2025 ">2025</option>
-                                <option value="2026 ">2026</option>
-                                <option value="2027 ">2027</option>
+                            <select id="intakeYear" name="intake_year" required class="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all cursor-pointer bg-white">
+                                <option value="">Select year</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
                             </select>
                         </div>
                     </div>
 
-                    <div class="mb-6 ">
-                        <label for="message " class="block text-gray-700 font-medium mb-2 ">
+                    <div class="mb-6">
+                        <label for="message" class="block text-gray-700 font-medium mb-2">
                             Additional Information
                         </label>
-                        <textarea id="message " name="additional_info " rows=" 4 " placeholder="Tell us about your academic background, preferred field of study, or any specific questions you have... " class="w-full px-4 py-3 border-2 border-gray-200
-                        rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all resize-vertical "></textarea>
+                        <textarea id="message" name="additional_info" rows="4" placeholder="Tell us about your academic background, preferred field of study, or any specific questions you have..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all resize-vertical"></textarea>
                     </div>
 
                     <!-- Submit Button -->
-                    <button type="submit " class="w-full text-white bg-blue-400 hover:bg-blue-500 font-semibold py-4 px-6 rounded-lg transition-all duration-300 transform ">
+                    <button type="submit" class="w-full text-white bg-blue-400 hover:bg-blue-500 font-semibold py-4 px-6 rounded-lg transition-all duration-300 transform">
                         Submit Request
                     </button>
                 </form>
-
 
             </div>
 
         </div>
     </div>
 
+
 </section>
 
 <script>
+    // --- MODAL (FREE CONSULTATION) LOGIC ---
     const openModalTriggers = document.querySelectorAll('.open-modal-trigger');
     const closeModalBtn = document.getElementById('closeModalBtn');
     const modalOverlay = document.getElementById('modalOverlay');
-    const consultationForm = document.getElementById('consultationForm');
 
-    // Open modal with smooth animation
-    openModalBtn.addEventListener('click', (e) => {
+    function openModal(e) {
         e.preventDefault();
-        modalOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    });
-
-    // Close modal
-    function closeModal() {
-        modalOverlay.classList.remove('active');
-        document.body.style.overflow = '';
+        if (modalOverlay) {
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
     }
 
-    closeModalBtn.addEventListener('click', closeModal);
-
-    // Close when clicking outside
-    modalOverlay.addEventListener('click', (e) => {
-        if (e.target === modalOverlay) {
-            closeModal();
+    function closeModal() {
+        if (modalOverlay) {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = '';
         }
+    }
+
+    // Attach click listener to ALL elements with the class 'open-modal-trigger'
+    openModalTriggers.forEach(trigger => {
+        trigger.addEventListener('click', openModal);
     });
+
+    // Close listeners
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+
+    if (modalOverlay) {
+        // Close when clicking outside
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+    }
 
     // Close with Escape key
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+        if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('active')) {
             closeModal();
         }
     });

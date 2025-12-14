@@ -1,5 +1,5 @@
 {% load static %}
-<footer class="relative bg-gradient-to-br from-gray-200 via-gray-400 to-gray-200 text-gray-800 overflow-hidden">
+<footer class="relative text-gray-800 overflow-hidden shadow-2xl">
     <div class="absolute inset-0 opacity-5">
         <div class="absolute top-10 right-10 text-8xl">
             <i class="fa-solid fa-plane"></i>
@@ -22,24 +22,34 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
 
             <div class="sm:col-span-2 lg:col-span-5">
-                <img src="{% static 'image/unipass-logo.png' %}" alt="Unipass Immigration" class="h-14 w-auto mb-5">
+                <img src="{% static 'image/unipass-logo.png' %}" alt="Unipass Immigration" class="h-20 w-auto mb-5">
                 <p class="text-sm leading-relaxed text-gray-600 mb-6 font-light">
                     Unipass Immigration provides honest, transparent guidance for students planning to study abroad in Malaysia, Malta, Canada, the UK, USA & more.
                 </p>
                 <div class="flex space-x-4">
-                    <a href="https://www.facebook.com/unipassimmigration/" class="w-10 h-10 rounded-full bg-black/5 backdrop-blur-sm hover:bg-blue-600 border border-black/10 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-blue-500 text-gray-700 hover:text-white"
-                        aria-label="Facebook">
-                        <i class="fa-brands fa-facebook text-lg"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 rounded-full bg-black/5 backdrop-blur-sm hover:bg-pink-600 border border-black/10 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-pink-500 text-gray-700 hover:text-white" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram text-lg"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 rounded-full bg-black/5 backdrop-blur-sm hover:bg-blue-500 border border-black/10 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-blue-400 text-gray-700 hover:text-white" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin text-lg"></i>
-                    </a>
-                    <a href="" class="w-10 h-10 rounded-full bg-black/5 backdrop-blur-sm hover:bg-red-600 border border-black/10 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-red-500 text-gray-700 hover:text-white" aria-label="YouTube">
-                        <i class="fa-brands fa-youtube text-lg"></i>
-                    </a>
+                    <div class="flex space-x-4">
+                        {# The entire conditional block should be inside the loop #} {% for media_link in social_media_link %} {% if media_link.platform|lower == 'facebook' %}
+                        <a href="{{ media_link.url }}" class="w-10 h-10 rounded-full bg-black/5 backdrop-blur-sm hover:bg-blue-600 border border-black/10 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-blue-500 text-gray-700 hover:text-white"
+                            aria-label="Facebook">
+                            <i class="fa-brands fa-facebook text-lg"></i>
+                        </a>
+                        {% elif media_link.platform|lower == 'linkedin' %}
+                        <a href="{{ media_link.url }}" class="w-10 h-10 rounded-full bg-black/5 backdrop-blur-sm hover:bg-blue-500 border border-black/10 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-blue-400 text-gray-700 hover:text-white"
+                            aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin text-lg"></i>
+                        </a>
+                        {% elif media_link.platform|lower == 'instagram' %}
+                        <a href="{{ media_link.url }}" class="w-10 h-10 rounded-full bg-black/5 backdrop-blur-sm hover:bg-pink-600 border border-black/10 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-pink-500 text-gray-700 hover:text-white"
+                            aria-label="Instagram">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        {% elif media_link.platform|lower == 'youtube' %} {# Corrected 'medida_link.url' to 'media_link.url' #}
+                        <a href="{{ media_link.url }}" class="w-10 h-10 rounded-full bg-black/5 backdrop-blur-sm hover:bg-red-600 border border-black/10 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-red-500 text-gray-700 hover:text-white"
+                            aria-label="YouTube">
+                            <i class="fa-brands fa-youtube text-lg"></i>
+                        </a>
+                        {% endif %} {% endfor %}
+                    </div>
                 </div>
             </div>
 
@@ -49,11 +59,12 @@
                     <span class="absolute bottom-0 left-0 w-12 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-400"></span>
                 </h3>
                 <ul class="space-y-3">
+                    <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-chevron-right text-xs text-blue-500"></i> Home</a></li>
                     <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-chevron-right text-xs text-blue-500"></i> About Us</a></li>
                     <li><a href="{% url 'term_and_condition' %}" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-chevron-right text-xs text-blue-500"></i> Services</a></li>
-                    <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-chevron-right text-xs text-blue-500"></i> Study Destinations</a></li>
-                    <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-chevron-right text-xs text-blue-500"></i> Free Assessment</a></li>
-                    <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-chevron-right text-xs text-blue-500"></i> Contact</a></li>
+
+                    <li><a href="{% url 'free_assessment' %}" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-chevron-right text-xs text-blue-500"></i> Free Assessment</a></li>
+                    <li><a href="{% url 'contact' %}" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-chevron-right text-xs text-blue-500"></i> Contact</a></li>
                 </ul>
             </div>
 
@@ -62,12 +73,9 @@
                     Top Destinations
                     <span class="absolute bottom-0 left-0 w-12 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-400"></span>
                 </h3>
-                <ul class="space-y-3">
-                    <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-location-dot text-xs text-blue-500"></i> Malaysia</a></li>
-                    <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-location-dot text-xs text-blue-500"></i> Malta</a></li>
-                    <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-location-dot text-xs text-blue-500"></i> Canada</a></li>
-                    <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-location-dot text-xs text-blue-500"></i> United Kingdom</a></li>
-                    <li><a href="#" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-location-dot text-xs text-blue-500"></i> USA</a></li>
+                <ul class="space-y-3">{% for destination in destinations %}
+                    <li><a href="{% url 'country_details' slug=destination.slug %}" class="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 inline-flex items-center gap-2 transition-all duration-200"><i class="fa-solid fa-location-dot text-xs text-blue-500"></i> {{ destination.title }}</a></li>
+                    {% endfor %}
                 </ul>
             </div>
 
@@ -84,7 +92,7 @@
                         <div>
                             <p class="text-xs text-gray-500 mb-1 font-medium">Office Address</p>
                             <p class="text-sm text-gray-700 leading-relaxed">
-                                Good luck center, 151/7 (5th Floor) Panthapath Signal, Green Rd, Dhaka, Bangladesh</p>
+                                {{ footer_address }}</p>
                         </div>
                     </li>
                     <li class="flex items-start space-x-3">
@@ -93,7 +101,7 @@
                         </div>
                         <div>
                             <p class="text-xs text-gray-500 mb-1 font-medium">Phone</p>
-                            <a href="tel:+8801886858272" class="text-sm text-gray-700 hover:text-gray-900 transition-colors">+880 1886-858272</a>
+                            <a href="tel:+8801886858272" class="text-sm text-gray-700 hover:text-gray-900 transition-colors">{{ footer_phone }}</a>
                         </div>
                     </li>
                     <li class="flex items-start space-x-3">
@@ -103,7 +111,7 @@
                         <div>
                             <p class="text-xs text-gray-500 mb-1 font-medium">Email</p>
                             <a href="mailto:contact.unipass@gmail.com" class="text-sm text-gray-700 hover:text-gray-900 transition-colors break-all">
-                                contact.unipass@gmail.com
+                                {{ footer_email }}
                             </a>
                         </div>
                     </li>
@@ -116,14 +124,17 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
                 <p class="text-xs text-gray-500 text-center sm:text-left">
-                    © 2025 <span class="text-gray-800 font-medium">Unipass Immigration</span>. All rights reserved.
+                    © {{ footer_year }} <span class="text-gray-800 font-medium">Unipass Immigration</span>
                 </p>
+                <div>
+                    <p class="text-xs text-gray-500 text-center">Devloped by <a href="{{ footer_company_name_url }}" class="text-blue-600 font-bold">{{ footer_company_name }}</a></p>
+                </div>
                 <div class="flex space-x-6 text-xs">
                     <a href="{% url 'term_and_condition' %}" class="text-gray-600 hover:text-gray-900 transition-colors">Privacy Policy</a>
                     <span class="text-gray-500">•</span>
                     <a href="{% url 'term_and_condition' %}" class="text-gray-600 hover:text-gray-900 transition-colors">Terms and Condition</a>
-                    <span class="text-gray-500">•</span>
-                    <a href="{% url 'term_and_condition' %}" class="text-gray-600 hover:text-gray-900 transition-colors">Cookie Policy</a>
+                    <!-- <span class="text-gray-500">•</span> -->
+                    <!-- <a href="{% url 'term_and_condition' %}" class="text-gray-600 hover:text-gray-900 transition-colors">Cookie Policy</a> -->
                 </div>
             </div>
         </div>
