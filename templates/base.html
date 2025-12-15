@@ -197,7 +197,7 @@
                 transform: translateY(0px);
             }
             50% {
-                transform: translateY(-10px);
+                transform: translateY(-5px);
             }
         }
         
@@ -243,17 +243,6 @@
         .dots span:nth-child(3) {
             animation-delay: 0.4s;
         }
-        
-        @keyframes bounce {
-            0%,
-            60%,
-            100% {
-                transform: translateY(0);
-            }
-            30% {
-                transform: translateY(-15px);
-            }
-        }
         /* Responsive */
         
         @media (max-width: 768px) {
@@ -293,12 +282,12 @@
                 </div>
             </div>
             <div class="loading-text-container">
-                <h3 class="loading-text">Loading</h3>
-                <div class="dots">
+                <!-- <h3 class="loading-text">Loading</h3> -->
+                <!-- <div class="dots">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
+                </div> -->
             </div>
         </div>
     </div>
@@ -337,7 +326,7 @@
                 setTimeout(function() {
                     loader.style.display = 'none';
                 }, 500);
-            }, 500);
+            }, 10);
         });
 
         // Show/Hide loader functions for AJAX requests

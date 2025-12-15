@@ -19,7 +19,17 @@ ALLOWED_HOSTS = ["*"]
 # Application definition
 
 INSTALLED_APPS = [
-  
+    "unfold",
+    "unfold.contrib.filters", 
+    "unfold.contrib.forms", 
+    "unfold.contrib.inlines",  
+    "unfold.contrib.import_export",  
+    "unfold.contrib.guardian", 
+    "unfold.contrib.simple_history", 
+    "unfold.contrib.location_field", 
+
+
+
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -50,6 +60,19 @@ CKEDITOR_CONFIGS = {
         'width': 100,  
     }
 }
+
+UNFOLD = {
+    # --- Basic Site Information ---
+    "SITE_HEADER": "Unipass Admin Dashboard", 
+    "SITE_TITLE": "Unipass Admin Panel", 
+    "SITE_HEADER_TEXT": "Unipass Admin",
+    "SHOW_APP_NAME": True,
+
+    # --- Logo and Icons ---
+    "SITE_LOGO": "/static/image/unipass-logo.png",
+    "SITE_ICON": "/static/image/favicon.ico", 
+}
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -90,6 +113,12 @@ TEMPLATES = [
         },
     },
 ]
+
+
+
+
+
+
 
 WSGI_APPLICATION = "root.wsgi.application"
 

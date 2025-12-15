@@ -45,6 +45,10 @@ class StudyDestination(models.Model):
         verbose_name_plural = "Study Destination Cards"
         ordering = ['-id']
 
+        indexes = [
+            models.Index(fields=['title'], name='title_index'),
+        ]
+
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -93,6 +97,10 @@ class Country_page_hero_section(models.Model):
     class Meta:
         verbose_name = "Country Page Hero Section"
         verbose_name_plural = "Country Page Hero Sections"
+
+        indexes = [
+            models.Index(fields=['destination', 'title'], name='cphs_destination_rln_index'),
+        ]
     
     def __str__(self):
         try:
@@ -156,6 +164,10 @@ class Country_page_hero_image(models.Model):
         verbose_name_plural = "Country Page Hero Images"
         ordering = ['-is_primary', 'id'] 
 
+        indexes = [
+            models.Index(fields=['destination'], name='cphi_destination_rln_index'),
+        ]
+
     def __str__(self):
         return f"Image for {self.destination.title} ({'Primary' if self.is_primary else 'Secondary'})"
 
@@ -187,6 +199,10 @@ class why_choose_us_question_hero_section(models.Model):
         verbose_name = "Why Choose Us Question"
         verbose_name_plural = "Why Choose Us Questions"
         ordering = ['order', 'question'] 
+
+        indexes = [
+            models.Index(fields=['destination'], name='wcuqhs_destination_rln_index'),
+        ]
 
     def __str__(self):
         return f"{self.destination.title} - Question: {self.question[:50]}"
@@ -220,6 +236,10 @@ class top_programms_question(models.Model):
         verbose_name = "Top Program Question"
         verbose_name_plural = "Top Program Questions"
         ordering = ['order', 'question'] 
+
+        indexes = [
+            models.Index(fields=['destination'], name='tpq_destination_rln_index'),
+        ]
 
     def __str__(self):
         return f"{self.destination.title} - Program Q: {self.question[:50]}"
@@ -269,6 +289,10 @@ class popular_university(models.Model):
         verbose_name_plural = "Popular Universities"
         ordering = ['order', 'university_name'] 
 
+        indexes = [
+            models.Index(fields=['destination'], name='pu_destination_rln_index'),
+        ]
+
     def __str__(self):
         return f"{self.university_name} in {self.destination.title}"
 
@@ -298,6 +322,10 @@ class FAQItem(models.Model):
         verbose_name = "FAQ Item"
         verbose_name_plural = "FAQ Items"
         ordering = ['order', 'question_text']
+
+        indexes = [
+            models.Index(fields=['question_text'], name='question_text_index'),
+        ]
 
     def __str__(self):
         return self.question_text
@@ -335,6 +363,10 @@ class VisaSuccessStory(models.Model):
         verbose_name = "Visa Success Story"
         verbose_name_plural = "Visa Success Stories"
         ordering = ['-id']
+
+        indexes = [
+            models.Index(fields=['image'], name='vs_image_index'),
+        ]
 
     def __str__(self):
         return f"{self.student_name} ({self.university_name})"
@@ -385,6 +417,11 @@ class SuccessStory(models.Model):
         verbose_name = "Success Story"
         verbose_name_plural = "Success Stories"
         ordering = ['-created_at']
+
+
+        indexes = [
+            models.Index(fields=['image'], name='ss_image_index'),
+        ]
 
     def __str__(self):
         return f"{self.name} - {self.university_name}"
