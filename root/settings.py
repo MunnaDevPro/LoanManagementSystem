@@ -19,16 +19,14 @@ ALLOWED_HOSTS = ["*"]
 # Application definition
 
 INSTALLED_APPS = [
-    "unfold",
+    "unfold", 
     "unfold.contrib.filters", 
     "unfold.contrib.forms", 
     "unfold.contrib.inlines",  
     "unfold.contrib.import_export",  
     "unfold.contrib.guardian", 
-    "unfold.contrib.simple_history", 
+    "unfold.contrib.simple_history",  
     "unfold.contrib.location_field", 
-
-
 
     "django.contrib.admin",
     "django.contrib.auth",
@@ -44,7 +42,8 @@ INSTALLED_APPS = [
     'django_tailwind_cli',
     'django_browser_reload',
     
-    "unipass_app"
+    'interest_app',
+    
     
 ]
 
@@ -61,16 +60,14 @@ CKEDITOR_CONFIGS = {
     }
 }
 
+
 UNFOLD = {
-    # --- Basic Site Information ---
-    "SITE_HEADER": "Unipass Admin Dashboard", 
-    "SITE_TITLE": "Unipass Admin Panel", 
-    "SITE_HEADER_TEXT": "Unipass Admin",
+    "SITE_HEADER": "Installment Admin Dashboard", 
+    "SITE_TITLE": "Installment Admin Panel", 
+    "SITE_HEADER_TEXT": "Installment Admin",
     "SHOW_APP_NAME": True,
 
-    # --- Logo and Icons ---
-    "SITE_LOGO": "/static/image/unipass-logo.png",
-    "SITE_ICON": "/static/image/favicon.ico", 
+   
 }
 
 
@@ -102,10 +99,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
 
-                "unipass_app.context_processors.all_destination",
-                "unipass_app.context_processors.footer_data",
-                "unipass_app.context_processors.footer_left_section_info",
-                
+     
 
                 
        

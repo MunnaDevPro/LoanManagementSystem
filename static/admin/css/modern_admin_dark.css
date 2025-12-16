@@ -1,0 +1,747 @@
+/* Modern Dark Mode Admin Panel - Premium Design */
+
+:root {
+    --primary-color: #60a5fa;
+    --primary-light: #93c5fd;
+    --primary-dark: #3b82f6;
+    --secondary-color: #a78bfa;
+    --success-color: #34d399;
+    --warning-color: #fbbf24;
+    --danger-color: #f87171;
+    
+    /* Dark Theme Colors */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --bg-hover: #475569;
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    
+    --border-color: #334155;
+    --border-light: #475569;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+    
+    --glow-primary: 0 0 20px rgba(96, 165, 250, 0.3);
+    --glow-success: 0 0 20px rgba(52, 211, 153, 0.3);
+    --glow-danger: 0 0 20px rgba(248, 113, 113, 0.3);
+}
+
+/* Global Dark Theme */
+body {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Override Django default styles */
+#header {
+    background: var(--bg-secondary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow);
+}
+
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+    color: var(--primary-color) !important;
+}
+
+#user-tools a {
+    color: var(--text-secondary) !important;
+}
+
+#user-tools a:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Input Fields - Dark Mode */
+.modern-fieldset input[type="text"],
+.modern-fieldset input[type="number"],
+.modern-fieldset input[type="email"],
+.modern-fieldset input[type="tel"],
+.modern-fieldset input[type="date"],
+.modern-fieldset input[type="url"],
+.modern-fieldset input[type="password"],
+.modern-fieldset textarea,
+.modern-fieldset select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.modern-fieldset input[type="text"]:hover,
+.modern-fieldset input[type="number"]:hover,
+.modern-fieldset input[type="email"]:hover,
+.modern-fieldset input[type="tel"]:hover,
+.modern-fieldset input[type="date"]:hover,
+.modern-fieldset textarea:hover,
+.modern-fieldset select:hover {
+    border-color: var(--border-light);
+    background: var(--bg-tertiary);
+}
+
+.modern-fieldset input[type="text"]:focus,
+.modern-fieldset input[type="number"]:focus,
+.modern-fieldset input[type="email"]:focus,
+.modern-fieldset input[type="tel"]:focus,
+.modern-fieldset input[type="date"]:focus,
+.modern-fieldset textarea:focus,
+.modern-fieldset select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15), var(--glow-primary);
+    background: var(--bg-tertiary);
+}
+
+/* Textarea specific */
+.modern-fieldset textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* Labels - Dark Mode */
+.modern-fieldset label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+
+/* Required field indicator */
+.modern-fieldset .required label:after {
+    content: " *";
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+/* Fieldset styling - Dark Cards */
+.modern-fieldset {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.modern-fieldset:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--border-light);
+}
+
+.modern-fieldset h2 {
+    color: var(--primary-color);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border-color);
+    letter-spacing: -0.02em;
+    text-shadow: var(--glow-primary);
+}
+
+/* Form rows */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.form-row.wide {
+    grid-template-columns: 1fr;
+}
+
+/* Help text */
+.help,
+.helptext {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    font-style: normal;
+    line-height: 1.5;
+}
+
+/* Error styling - Dark Mode */
+.errorlist {
+    background: rgba(248, 113, 113, 0.1);
+    border-left: 3px solid var(--danger-color);
+    padding: 14px 16px;
+    border-radius: 10px;
+    list-style: none;
+    margin: 10px 0;
+    animation: slideIn 0.3s ease;
+    box-shadow: var(--glow-danger);
+}
+
+.errorlist li {
+    color: var(--danger-color);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Submit Row - Dark Action Bar */
+.submit-row {
+    background: var(--bg-secondary);
+    padding: 20px 28px;
+    border-radius: 14px;
+    margin-top: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    bottom: 20px;
+    z-index: 100;
+}
+
+.submit-row input[type="submit"],
+.submit-row button {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--bg-primary);
+    border: none;
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--glow-primary);
+    letter-spacing: -0.01em;
+}
+
+.submit-row input[type="submit"]:hover,
+.submit-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(96, 165, 250, 0.5);
+}
+
+.submit-row input[type="submit"]:active,
+.submit-row button:active {
+    transform: translateY(0);
+}
+
+/* Delete button - Dark Mode */
+.deletelink,
+.deletelink-box a {
+    background: rgba(248, 113, 113, 0.1) !important;
+    color: var(--danger-color) !important;
+    padding: 12px 24px;
+    border: 1.5px solid var(--danger-color) !important;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.deletelink:hover,
+.deletelink-box a:hover {
+    background: var(--danger-color) !important;
+    color: var(--bg-primary) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--glow-danger);
+}
+
+/* Readonly fields */
+.readonly {
+    background: var(--bg-tertiary) !important;
+    color: var(--text-tertiary) !important;
+    cursor: not-allowed;
+    border-color: var(--border-color) !important;
+}
+
+/* Select fields */
+select[multiple] {
+    min-height: 180px;
+    padding: 12px;
+}
+
+select option {
+    padding: 8px;
+    border-radius: 6px;
+    margin: 2px 0;
+    background: var(--bg-tertiary);
+}
+
+select option:hover,
+select option:checked {
+    background: var(--primary-color);
+    color: var(--bg-primary);
+}
+
+/* Admin change list - Dark Table */
+#changelist {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+#changelist-filter {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+#changelist-filter h2,
+#changelist-filter h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+}
+
+#changelist-filter li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#changelist-filter li:last-child {
+    border-bottom: none;
+}
+
+#changelist-filter a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-size: 14px;
+    display: block;
+    padding: 4px 0;
+}
+
+#changelist-filter a:hover {
+    color: var(--primary-color);
+}
+
+#changelist-filter a.selected {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Result list table - Dark Theme */
+#result_list {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+#result_list thead th {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    padding: 18px 20px;
+    font-weight: 700;
+    border: none;
+    border-bottom: 2px solid var(--border-light);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#result_list thead th a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+#result_list tbody tr {
+    transition: background-color 0.15s ease;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#result_list tbody tr:hover {
+    background-color: var(--bg-tertiary);
+}
+
+#result_list tbody td {
+    padding: 18px 20px;
+    border: none;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+#result_list tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* Action checkboxes */
+.action-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+/* Pagination - Dark Pills */
+.paginator {
+    margin-top: 28px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.paginator a,
+.paginator span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    font-weight: 500;
+    font-size: 14px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+}
+
+.paginator a:hover {
+    background: var(--primary-color);
+    color: var(--bg-primary);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: var(--glow-primary);
+}
+
+.paginator .this-page {
+    background: var(--primary-color);
+    color: var(--bg-primary);
+    font-weight: 700;
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-primary);
+}
+
+/* Search bar - Dark Enhanced */
+#changelist-search {
+    margin-bottom: 24px;
+}
+
+#searchbar {
+    padding: 14px 18px 14px 48px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 15px;
+    width: 100%;
+    max-width: 400px;
+    transition: all 0.2s ease;
+    background: var(--bg-tertiary) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%2394a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>') no-repeat 16px center;
+    color: var(--text-primary);
+}
+
+#searchbar:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15), var(--glow-primary);
+}
+
+#searchbar::placeholder {
+    color: var(--text-tertiary);
+}
+
+/* Date picker styling - Dark */
+.vDateField,
+.vTimeField {
+    padding-right: 42px !important;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%2394a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* Calendar widget - Dark */
+.calendarbox,
+.clockbox {
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.calendarbox h2 {
+    background: var(--primary-color);
+    color: var(--bg-primary);
+    border-radius: 14px 14px 0 0;
+}
+
+.calendarbox .calendar {
+    background: var(--bg-secondary);
+}
+
+.calendarbox td,
+.calendarbox th {
+    color: var(--text-primary);
+}
+
+.calendarbox td a {
+    color: var(--text-primary);
+}
+
+.calendarbox td a:hover {
+    background: var(--primary-color);
+    color: var(--bg-primary);
+}
+
+/* Module styling - Dark */
+.module {
+    background: var(--bg-secondary);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.module h2 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 18px;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+}
+
+.module caption {
+    color: var(--text-secondary);
+}
+
+/* Dashboard modules */
+#content-main .module {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#content-main .module:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-light);
+}
+
+/* Breadcrumbs - Dark */
+.breadcrumbs {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.breadcrumbs a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumbs a:hover {
+    color: var(--primary-light);
+}
+
+/* Messages / Alerts - Dark */
+.messagelist {
+    margin: 0 0 24px 0;
+    padding: 0;
+}
+
+.messagelist li {
+    list-style: none;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border-left: 4px solid;
+    font-weight: 500;
+    animation: slideIn 0.3s ease;
+}
+
+.messagelist .success {
+    background: rgba(52, 211, 153, 0.1);
+    border-color: var(--success-color);
+    color: var(--success-color);
+    box-shadow: var(--glow-success);
+}
+
+.messagelist .warning {
+    background: rgba(251, 191, 36, 0.1);
+    border-color: var(--warning-color);
+    color: var(--warning-color);
+}
+
+.messagelist .error {
+    background: rgba(248, 113, 113, 0.1);
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+    box-shadow: var(--glow-danger);
+}
+
+.messagelist .info {
+    background: rgba(96, 165, 250, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: var(--glow-primary);
+}
+
+/* Inline forms - Dark */
+.inline-group {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.inline-related {
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.inline-related h3 {
+    color: var(--text-secondary);
+}
+
+/* Links - Dark Mode */
+a {
+    color: var(--primary-color);
+}
+
+a:hover {
+    color: var(--primary-light);
+}
+
+/* Content area */
+#content {
+    color: var(--text-primary);
+}
+
+/* Sidebar */
+#content-related {
+    background: var(--bg-secondary);
+}
+
+/* Footer */
+#footer {
+    color: var(--text-tertiary);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .modern-fieldset {
+        padding: 20px;
+    }
+    
+    #searchbar {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 16px;
+    }
+    
+    .submit-row {
+        flex-direction: column;
+        position: static;
+    }
+    
+    .submit-row input[type="submit"],
+    .submit-row button,
+    .deletelink {
+        width: 100%;
+    }
+    
+    #changelist {
+        padding: 16px;
+    }
+    
+    #result_list thead th,
+    #result_list tbody td {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+/* Custom scrollbar - Dark */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: 6px;
+    border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--bg-hover);
+}
+
+/* Loading spinner */
+.loading {
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--primary-color);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Tooltip - Dark */
+.tooltip {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+}
